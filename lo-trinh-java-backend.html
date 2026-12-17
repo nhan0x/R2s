@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lộ trình Java Back-end 8 tuần</title>
+<meta name="claude:search" content="Lộ trình tự học Java Back-end 8 tuần theo khóa R2S, chia theo từng ngày từ Database, C, OOP Java, JDBC, Spring Boot đến mini project, với buổi review mentor tối thứ Năm. Mỗi ngày có link mở bài giảng PDF, bài tập và video ghi hình trên SharePoint, ô đánh dấu đã học và thanh tiến độ. Trang có biểu đồ Gantt tổng quan, thư viện tài liệu theo module và phần đánh giá lộ trình, giống một study planner hay sprint board cá nhân.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: one 1120px column. Sticky section nav; cadence strip + Gantt overview; week cards where every day carries its own resource links; module library; assessment last. */
+  --bg:#f2f4f7;
+  --surface:#ffffff;
+  --ink:#17202b;
+  --muted:#5a6575;
+  --line:#dce2ea;
+  --review:#c98f00;
+  --review-soft:#fff5d6;
+  --review-ink:#6a4800;
+  --ok:#1f8a4c;
+  --m-db:#2a78bd; --m-c:#5f6f86; --m-oop:#c26a0c; --m-jdbc:#11857a;
+  --m-spring:#3a8a2c; --m-sec:#bf3d2a; --m-mp:#4b57d0; --m-extra:#8757bd;
+  --font-display:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1318; --surface:#171c23; --ink:#e6eaf0; --muted:#9ba6b5; --line:#2a323e;
+    --review:#f0b429; --review-soft:#2b2412; --review-ink:#f6d27c; --ok:#4cc27e;
+    --m-db:#5aa6e8; --m-c:#97a6bb; --m-oop:#eb9842; --m-jdbc:#3cc0ae;
+    --m-spring:#6cc35a; --m-sec:#ee6c57; --m-mp:#8a94f2; --m-extra:#b58be6;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1318; --surface:#171c23; --ink:#e6eaf0; --muted:#9ba6b5; --line:#2a323e;
+  --review:#f0b429; --review-soft:#2b2412; --review-ink:#f6d27c; --ok:#4cc27e;
+  --m-db:#5aa6e8; --m-c:#97a6bb; --m-oop:#eb9842; --m-jdbc:#3cc0ae;
+  --m-spring:#6cc35a; --m-sec:#ee6c57; --m-mp:#8a94f2; --m-extra:#b58be6;
+  color-scheme:dark;
+}
+
+.m-db{--mc:var(--m-db)} .m-c{--mc:var(--m-c)} .m-oop{--mc:var(--m-oop)} .m-jdbc{--mc:var(--m-jdbc)}
+.m-spring{--mc:var(--m-spring)} .m-sec{--mc:var(--m-sec)} .m-mp{--mc:var(--m-mp)} .m-extra{--mc:var(--m-extra)}
+.m-prep{--mc:var(--review)}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(30px,4.4vw,44px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:24px;font-weight:700}
+h3{font-size:17px;font-weight:600}
+p{margin:0}
+code{font-family:var(--font-mono)}
+:focus-visible{outline:2px solid var(--m-db);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 12px;border-radius:8px;z-index:20}
+.skip:focus{left:12px}
+
+/* Hero */
+.hero{padding-top:40px;padding-bottom:28px;display:grid;gap:18px}
+.kicker{font:600 13px/1.4 var(--font-display);color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.lede{max-width:66ch;color:var(--muted);font-size:17px}
+.status-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--font-display);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.btn{font:600 14px var(--font-display);padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.overall{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;max-width:560px}
+.overall-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px}
+.overall-top b{font:700 18px var(--font-display);font-variant-numeric:tabular-nums}
+.meter{height:8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);border-radius:inherit;transition:width .3s}
+.sync{font-size:13px;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0}
+.facts div{border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.facts dt{font-size:13px;color:var(--muted)}
+.facts dd{margin:0;font:600 16px var(--font-display)}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:22px;overflow-x:auto}
+.nav a{font:600 14px var(--font-display);text-decoration:none;color:var(--muted);padding:14px 0;white-space:nowrap}
+.nav a:hover{color:var(--ink)}
+
+section{padding:36px 0 8px;display:grid;gap:16px}
+.sec-head{display:grid;gap:4px}
+.sec-head p{color:var(--muted);max-width:70ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+
+/* Cadence */
+.cadence{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cad{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.cad b{font:700 15px var(--font-display)}
+.cad span{font:500 13px var(--font-mono);color:var(--muted)}
+.cad small{font-size:13px;color:var(--muted)}
+.cad.rv{background:var(--review-soft);border-color:color-mix(in srgb,var(--review) 55%,transparent)}
+.cad.rv small,.cad.rv span{color:var(--review-ink)}
+
+/* Gantt */
+.gantt-wrap{overflow-x:auto;padding:14px 16px 10px}
+.gantt{position:relative;min-width:780px}
+.g-row{display:grid;grid-template-columns:160px 1fr;align-items:center}
+.g-label{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.g-label i{width:10px;height:10px;border-radius:3px;background:var(--mc);flex:none}
+.g-track{position:relative;height:30px}
+.g-head .g-track{height:28px}
+.g-seg{position:absolute;top:2px;bottom:2px;border-left:1px solid var(--line);font:600 12px var(--font-display);color:var(--muted);padding:5px 6px;white-space:nowrap;overflow:hidden;text-decoration:none}
+a.g-seg:hover{color:var(--ink)}
+.g-seg.tet{color:var(--m-sec)}
+.g-rv{position:absolute;top:4px;transform:translateX(-50%);font:500 11px var(--font-mono);color:var(--review-ink);display:flex;flex-direction:column;align-items:center;gap:1px}
+.g-rv i{width:9px;height:9px;background:var(--review);transform:rotate(45deg);border-radius:1px}
+.g-bar{position:absolute;top:8px;height:14px;border-radius:4px;background:var(--mc)}
+.g-overlay{position:absolute;top:56px;bottom:0;left:160px;right:0;pointer-events:none}
+.g-line{position:absolute;top:0;bottom:0;border-left:2px dashed color-mix(in srgb,var(--review) 75%,transparent)}
+.g-off{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--muted) 18%,transparent) 0 4px,transparent 4px 8px)}
+.g-today{position:absolute;top:-6px;bottom:0;border-left:2px solid var(--ok)}
+.g-today span{position:absolute;top:-14px;left:4px;font:600 11px var(--font-display);color:var(--ok);white-space:nowrap}
+.g-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);padding:8px 0 0 160px}
+.g-legend span{display:inline-flex;align-items:center;gap:6px}
+.lg-rv{width:9px;height:9px;background:var(--review);transform:rotate(45deg)}
+.lg-off{width:14px;height:10px;background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--muted) 35%,transparent) 0 3px,transparent 3px 6px)}
+
+/* Review strip */
+.reviews{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.rv{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--review);border-radius:10px;padding:12px 14px;display:grid;gap:4px;align-content:start;text-decoration:none}
+.rv:hover{border-color:var(--review)}
+.rv-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rv-n{font:700 12px var(--font-mono);color:var(--review-ink)}
+.rv-date{font:600 14px var(--font-display)}
+.rv-title{font-size:15px;line-height:1.35}
+.rv-meta{font-size:13px;color:var(--muted)}
+.pill{justify-self:start;font:600 11.5px var(--font-display);padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--muted)}
+.pill.next{background:var(--review);color:#1b1300}
+.pill.done{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.pill.late{background:color-mix(in srgb,var(--m-sec) 16%,transparent);color:var(--m-sec)}
+.rv.is-next{box-shadow:0 0 0 2px var(--review)}
+
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.note-card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--review);border-radius:8px;padding:12px 14px;font-size:15px}
+
+/* Weeks */
+.week-jump{display:flex;flex-wrap:wrap;gap:6px}
+.week-jump a{font:600 13px var(--font-display);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.week-jump a:hover{border-color:var(--ink)}
+.week-jump a.cur{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.weeks{display:grid;gap:16px}
+.week{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.week-head{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.week-no{display:grid;place-items:center;width:58px;height:58px;border-radius:10px;background:var(--ink);color:var(--surface);font:700 24px/1 var(--font-display)}
+.week-no small{font:600 10px var(--font-display);text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+.week-meta{color:var(--muted);font-size:14px;margin-top:2px}
+.mods{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.mod-chip{font:600 12px var(--font-display);padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--mc) 15%,var(--surface));color:color-mix(in srgb,var(--mc) 72%,var(--ink))}
+.week-prog{min-width:130px;display:grid;gap:6px;text-align:right;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.days{list-style:none;margin:0;padding:0}
+.day{display:grid;grid-template-columns:62px 1fr auto;gap:14px;padding:14px 18px;border-top:1px solid var(--line);position:relative}
+.days .day:first-child{border-top:0}
+.day-date b{display:block;font:700 15px var(--font-display)}
+.day-date span{font:500 13px var(--font-mono);color:var(--muted)}
+.day-body{display:grid;gap:12px;min-width:0}
+.task{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.badge{font:600 12px/1.6 var(--font-display);padding:1px 8px;border-radius:6px;white-space:nowrap;background:color-mix(in srgb,var(--mc) 14%,var(--surface));color:color-mix(in srgb,var(--mc) 72%,var(--ink));border:1px solid color-mix(in srgb,var(--mc) 32%,transparent)}
+.task-main{display:grid;gap:4px;min-width:0}
+.task-t{font-size:16px}
+.doc,.out{font-size:13.5px;color:var(--muted)}
+.out code{font-size:12px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);padding:1px 6px;border-radius:4px;margin:0 4px 4px 0;display:inline-block}
+.res-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.res{display:inline-flex;align-items:center;gap:4px;max-width:100%}
+.res a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;line-height:1.3;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--surface);max-width:100%}
+.res a:hover{border-color:var(--ink)}
+.res-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res svg{width:14px;height:14px;flex:none}
+.k-pdf .ic{color:var(--m-sec)} .k-video .ic{color:var(--m-mp)} .k-sheet .ic{color:var(--m-spring)}
+.k-code .ic,.k-doc .ic{color:var(--m-c)} .k-yt .ic{color:var(--m-sec)}
+.seen-mark{display:none;color:var(--ok)}
+.res.seen a{background:color-mix(in srgb,var(--ok) 9%,var(--surface));border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.res.seen .seen-mark{display:block}
+.yt-edit{font:600 12px var(--font-display);border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:4px 9px;cursor:pointer}
+.yt-edit:hover{color:var(--ink);border-color:var(--ink)}
+.day-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.hrs{font:500 13px var(--font-mono);color:var(--muted);white-space:nowrap}
+.check{display:inline-flex;align-items:center;gap:7px;font:600 13px var(--font-display);cursor:pointer;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);white-space:nowrap}
+.check input{width:17px;height:17px;margin:0;accent-color:var(--ok);cursor:pointer}
+.day.done .check{border-color:color-mix(in srgb,var(--ok) 50%,transparent);color:var(--ok)}
+.day.done .day-date b{color:var(--ok)}
+.day.done .task-t{color:var(--muted)}
+.day.review{background:var(--review-soft)}
+.review-tag{font:700 12px var(--font-display);text-transform:uppercase;letter-spacing:.05em;color:var(--review-ink)}
+.review-title{font:600 17px var(--font-display)}
+.review-meta{font-size:14px;color:var(--muted)}
+.note{font-size:14px;font-style:italic;color:var(--muted)}
+.day.off{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--muted) 8%,transparent) 0 6px,transparent 6px 12px)}
+.off-t{color:var(--muted);font-style:italic}
+.day.today{box-shadow:inset 4px 0 0 var(--ok)}
+.today-pill{display:inline-block;margin-top:4px;font:700 10.5px var(--font-display);text-transform:uppercase;letter-spacing:.05em;background:var(--ok);color:#fff;padding:1px 6px;border-radius:4px}
+
+/* Library */
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.lib-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--mc);border-radius:12px;padding:16px;display:grid;gap:14px;align-content:start}
+.lib-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lib-count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lib-group h4{font:600 12px var(--font-display);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
+.lib-group .res-row{margin:0}
+.folder-link{font:600 13px var(--font-display);color:var(--muted)}
+.folder-link:hover{color:var(--ink)}
+
+/* Assessment */
+.eval{display:grid;grid-template-columns:290px 1fr;gap:14px}
+.score-card{padding:18px;display:grid;gap:10px;align-content:start}
+.score{display:flex;align-items:baseline;gap:2px;font:700 60px/1 var(--font-display)}
+.score small{font-size:22px;color:var(--muted)}
+.score-meter{height:8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}
+.score-meter i{display:block;width:70%;height:100%;background:var(--review)}
+.hours-card{padding:18px;display:grid;gap:10px}
+.hr-row{display:grid;grid-template-columns:180px 1fr 82px;gap:12px;align-items:center;font-size:14px}
+.hr-track{position:relative;height:14px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 25%)}
+.hr-track i{position:absolute;top:0;bottom:0;border-radius:3px}
+.hr-track .lo{left:0;background:var(--mc)}
+.hr-track .hi{background:color-mix(in srgb,var(--mc) 40%,transparent)}
+.hr-v{font:500 13px var(--font-mono);color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.hr-axis{display:grid;grid-template-columns:180px 1fr 82px;gap:12px;font:500 11px var(--font-mono);color:var(--muted)}
+.hr-axis div{display:flex;justify-content:space-between}
+.hr-total{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.hr-total b{color:var(--ink)}
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pc{padding:18px;display:grid;gap:10px;align-content:start}
+.pc h3{display:flex;align-items:center;gap:8px}
+.pc h3::before{content:"";width:10px;height:10px;border-radius:50%}
+.pc.pro h3::before{background:var(--ok)}
+.pc.con h3::before{background:var(--m-sec)}
+.pc ul{margin:0;padding-left:18px;display:grid;gap:7px}
+.gaps{padding:18px;display:grid;gap:10px}
+.chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font:600 13px var(--font-display);padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--m-extra) 14%,var(--surface));color:color-mix(in srgb,var(--m-extra) 72%,var(--ink))}
+
+footer{padding:36px 0 56px;color:var(--muted);font-size:14px;display:grid;gap:6px;max-width:80ch}
+
+/* Dialog */
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:20px;max-width:460px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(10,14,20,.45)}
+.dlg{display:grid;gap:12px}
+.dlg label{font:600 13px var(--font-display)}
+.dlg input{font:400 15px var(--font-body);padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.dlg .err{color:var(--m-sec);font-size:14px}
+.dlg-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+
+@media (max-width:760px){
+  .cadence{grid-template-columns:repeat(4,1fr)}
+  .eval,.pros-cons{grid-template-columns:1fr}
+  .hr-row,.hr-axis{grid-template-columns:120px 1fr 70px}
+}
+@media (max-width:620px){
+  .day{grid-template-columns:50px 1fr;gap:10px;padding:14px}
+  .day-side{grid-column:2;flex-direction:row;justify-content:space-between;align-items:center}
+  .week-head{grid-template-columns:auto 1fr;padding:14px}
+  .week-prog{grid-column:1/-1;text-align:left}
+  .lib{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#lich-hoc">Tới lịch học</a>
+
+<header class="hero wrap" id="tong-quan">
+  <p class="kicker">R2S Academy · Java Back-end · Video Self-learning</p>
+  <h1>Lộ trình Java Back-end 8 tuần</h1>
+  <p class="lede">Học từ thứ Sáu đến thứ Tư, xong bài trước tối thứ Năm để mentor review. Bấm vào từng bài giảng, bài tập hay video để mở trên SharePoint của lớp, rồi đánh dấu ngày đã học để theo dõi tiến độ.</p>
+  <div class="status-row">
+    <span class="status" id="status">Đang tính ngày…</span>
+    <button type="button" class="btn" id="go-today" hidden>Tới việc hôm nay</button>
+  </div>
+  <div class="overall">
+    <div class="overall-top"><span>Tiến độ cả lộ trình</span><b id="overall-text">0/0 ngày</b></div>
+    <div class="meter"><i id="overall-bar"></i></div>
+    <p class="sync" id="sync">Đang kết nối nơi lưu tiến độ…</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Thời gian</dt><dd>12/12/2026 → 4/2/2027</dd></div>
+    <div><dt>Theo lịch R2S</dt><dd>38 ngày học, 6 module</dd></div>
+    <div><dt>Review với mentor</dt><dd>8 buổi tối thứ Năm</dd></div>
+    <div><dt>Khối lượng</dt><dd>≈ 170 giờ, 22 giờ mỗi tuần</dd></div>
+  </dl>
+</header>
+
+<nav class="nav" aria-label="Các phần của trang">
+  <div class="wrap">
+    <a href="#tong-quan">Tổng quan</a>
+    <a href="#nhip-hoc">Nhịp học và Gantt</a>
+    <a href="#review">8 buổi review</a>
+    <a href="#lich-hoc">Lịch từng ngày</a>
+    <a href="#tai-lieu">Thư viện tài liệu</a>
+    <a href="#danh-gia">Đánh giá lộ trình</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="nhip-hoc">
+    <div class="sec-head">
+      <h2>Nhịp một tuần</h2>
+      <p>Mỗi tuần chạy từ thứ Sáu đến thứ Năm và kết thúc bằng buổi review. Chủ nhật học nhẹ hơn để bù phần còn dở.</p>
+    </div>
+    <div class="cadence" id="cadence"></div>
+    <div class="card gantt-wrap">
+      <div class="gantt" id="gantt" role="img" aria-label="Biểu đồ Gantt các module từ 12/12/2026 đến 7/2/2027, với 8 buổi review tối thứ Năm"></div>
+      <div class="g-legend">
+        <span><i class="lg-rv"></i>Review tối thứ Năm</span>
+        <span><i class="lg-off"></i>Ngày nghỉ, Tết</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="review">
+    <div class="sec-head">
+      <h2>8 buổi review tối thứ Năm</h2>
+      <p>Bấm vào một buổi để tới ngày đó trong lịch. Đánh dấu "Đã review" ở dòng thứ Năm sau khi mentor chấm xong.</p>
+    </div>
+    <div class="reviews" id="reviews"></div>
+    <div class="notes">
+      <p class="note-card">24/12 và 31/12 rơi vào Giáng sinh và giao thừa, mentor có thể hoãn. Buổi 7/1 không có bài bắt buộc nên gộp bài sang được.</p>
+      <p class="note-card">Mini project chỉ còn khoảng 60 giờ, mức thấp nhất R2S ghi. Thiếu giờ thì cắt bớt tính năng, đừng lấn sang Tết.</p>
+      <p class="note-card">Gửi link bài cho mentor từ tối thứ Tư để buổi thứ Năm dành cho sửa lỗi và hỏi đáp.</p>
+      <p class="note-card">Video ghi hình là các buổi lớp trước (tháng 1–2/2026), gắn theo thứ tự buổi học. Nếu thấy lệch chủ đề, đối chiếu với file bài giảng cùng ngày.</p>
+    </div>
+  </section>
+
+  <section id="lich-hoc">
+    <div class="sec-head">
+      <h2>Lịch từng ngày</h2>
+      <p>Mỗi ngày ghi rõ phần học, đề bài, file phải nộp và tài liệu đi kèm. Tài liệu đã mở sẽ hiện dấu tích xanh.</p>
+    </div>
+    <div class="week-jump" id="week-jump"></div>
+    <div class="weeks" id="weeks"></div>
+  </section>
+
+  <section id="tai-lieu">
+    <div class="sec-head">
+      <h2>Thư viện tài liệu</h2>
+      <p>Toàn bộ file trong thư mục của lớp trên Teams, xếp theo module. Link mở bằng tài khoản Microsoft R2S của bạn.</p>
+    </div>
+    <div class="lib" id="lib"></div>
+  </section>
+
+  <section id="danh-gia">
+    <div class="sec-head">
+      <h2>Đánh giá lộ trình R2S</h2>
+      <p>Nhận xét về lịch gốc 38 ngày trong file JBE_Traning Calendar_Video Self-learning.pdf.</p>
+    </div>
+    <div class="eval">
+      <div class="card score-card">
+        <div class="score">7<small>/10</small></div>
+        <div class="score-meter"><i></i></div>
+        <p>Chắc tay, nhiều thực hành, đủ cho vị trí fresher. Phần Java Core và buổi nhập môn Spring hơi dồn.</p>
+      </div>
+      <div class="card hours-card">
+        <h3>Số giờ R2S ước tính cho từng module</h3>
+        <div id="hours"></div>
+        <p class="hr-total">Tổng theo R2S: <b>121–160 giờ</b>. Người mới học nên tính khoảng 160–200 giờ, nên lịch này dành ≈ 170 giờ.</p>
+      </div>
+    </div>
+    <div class="pros-cons">
+      <div class="card pc pro">
+        <h3>Điểm mạnh</h3>
+        <ul>
+          <li>Thứ tự học hợp lý: SQL, nền tảng lập trình, OOP, JDBC, Spring Boot, bảo mật, test rồi làm dự án.</li>
+          <li>Ngày nào cũng có bài thực hành, trang đề bài và tên file phải nộp; mentor chấm ở cuối mỗi module.</li>
+          <li>Công nghệ đúng nhu cầu tuyển fresher: JDK 17, Spring Data JPA, JWT, unit test. Mini project đưa vào CV được.</li>
+        </ul>
+      </div>
+      <div class="card pc con">
+        <h3>Điểm yếu</h3>
+        <ul>
+          <li>Module C tốn 6 ngày nhưng ít liên quan đến Java backend. Vẫn phải nộp bài, nên làm nhanh.</li>
+          <li>Java Core mỏng: Collections và Stream chỉ 2–3 giờ, chưa có Generics, Lambda, Optional.</li>
+          <li>Day 19 quá tải: một buổi gồm Spring Core, IoC, DI, REST, JSON, HTTP và Maven. Lịch này chia thành 2 ngày.</li>
+          <li>Spring Security và JWT chỉ 4–6 giờ là lạc quan, thực tế thường 7–10 giờ. Lịch này dành 3 ngày.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card gaps">
+      <h3>Còn thiếu, đã thêm vào lịch ở các ngày "Bổ sung"</h3>
+      <ul class="chips">
+        <li>Git flow</li><li>Postman</li><li>Generics, Lambda, Optional</li><li>HTTP, REST, JSON</li>
+        <li>Maven</li><li>Validation</li><li>Swagger/OpenAPI</li><li>Phân trang</li><li>ERD, chuẩn hóa dữ liệu</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>Nguồn: thư mục tài liệu của lớp HCM25_PrFR_JBE_06 trên Teams (kênh Chung, 03. OOP Java, 04. JDBC, 05. API, 06. MOCKs), lấy ngày 11/12/2026. Lịch gốc theo file JBE_Traning Calendar_Video Self-learning.pdf.</p>
+    <p>Các link cần đăng nhập tài khoản Microsoft của R2S. Ngày "Bổ sung" là gợi ý thêm, không có trong lộ trình gốc.</p>
+  </footer>
+</main>
+
+<dialog id="yt-dialog" aria-labelledby="yt-h">
+  <form class="dlg" id="yt-form">
+    <h3 id="yt-h">Dán link playlist YouTube</h3>
+    <p class="muted">Mở thư mục của module trên Teams, mở file "Link video bài học.url", sao chép địa chỉ YouTube trong đó rồi dán vào đây. Sau khi lưu, nút sẽ mở thẳng playlist.</p>
+    <label for="yt-input">Link YouTube</label>
+    <input id="yt-input" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=...&amp;list=..." autocomplete="off">
+    <p class="err" id="yt-err" hidden>Link cần bắt đầu bằng https://www.youtube.com hoặc https://youtu.be</p>
+    <div class="dlg-actions">
+      <button type="button" class="btn" id="yt-clear">Xóa link đã lưu</button>
+      <button type="button" class="btn" id="yt-cancel">Hủy</button>
+      <button type="submit" class="btn primary" id="yt-save">Lưu link</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- SharePoint links ---------- */
+const SP = 'https://r2scompany.sharepoint.com';
+const SITE = '/sites/HCM25_PrFR_JBE_06';
+const LIB = SITE + '/Shared Documents/';
+const fileUrl = p => SP + encodeURI(LIB + p) + '?web=1';
+const videoUrl = p => SP + SITE + '/_layouts/15/stream.aspx?id=' + encodeURIComponent(LIB + p);
+const folderUrl = p => SP + SITE + '/Shared%20Documents/Forms/AllItems.aspx?id=' + encodeURIComponent(LIB + p.replace(/\/$/, ''));
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+const MODS = {db:'Database', c:'Lập trình C', oop:'OOP Java Core', jdbc:'JDBC', spring:'Spring Boot, JPA', sec:'Security, Unit test', mp:'Mini project', extra:'Bổ sung ngoài R2S'};
+
+/* ---------- Resources (every file in the class folders) ---------- */
+const R = {};
+function res(id, kind, title, path){ R[id] = {id, kind, title, path}; }
+res('calendar','pdf','JBE_Traning Calendar_Video Self-learning.pdf','Chung/JBE_Traning Calendar_Video Self-learning.pdf');
+res('guide','pdf','R2S_Java Back-end_Guide.pdf','Chung/R2S_Java Back-end_Guide.pdf');
+
+const T1 = 'Chung/Topic 01 - Database/';
+res('db-asm','pdf','Database_Assignment.pdf',T1+'Database_Assignment.pdf');
+res('db-l1','pdf','Session01_Database',T1+'Lecture/Session01_Database.pdf');
+res('db-l2','pdf','Session02_DML',T1+'Lecture/Session02_DML.pdf');
+res('db-l3','pdf','Session03_JOINs',T1+'Lecture/Session03_JOINs.pdf');
+res('db-l4','pdf','Session04_T-SQL Programming',T1+'Lecture/Session04_T-SQL Programming.pdf');
+res('db-guide','doc','Guideline.rtf',T1+'Guideline.rtf');
+res('db-docker','code','docker-compose.yml',T1+'docker-compose.yml');
+res('db-yt','yt','Playlist video Database',T1);
+
+const T2 = 'Chung/Topic 02 - C/';
+res('c-asm','pdf','C_Assignment.pdf',T2+'C_Assignment.pdf');
+[['c-l1','01_Variable'],['c-l2','02_Condition'],['c-l3','03_Loop'],['c-l4','04_Array'],['c-l5','05_Function']]
+  .forEach(([id,n]) => res(id,'pdf',n,T2+'Lecture/'+n+'.pdf'));
+res('c-yt','yt','Playlist video C',T2);
+
+const T3 = '03. OOP Java/';
+res('oop-asm','pdf','JP_Assignment.pdf',T3+'Assignment and Labs/JP_Assignment.pdf');
+[['oop-l0','Session01_Introduction'],['oop-l1','Session01_Class & Object'],['oop-l2','Session02_Constructor, Access Modifiers'],
+ ['oop-l3','Session03_Encapsulation & Inheritance'],['oop-l4','Session04_Polymorphism & Abstraction'],['oop-l5','Session05_Exception Handling'],
+ ['oop-l6','Session06_Collections Framework'],['oop-cheat','Java Stream API cheat sheet']]
+  .forEach(([id,n]) => res(id,'pdf',n,T3+'Lecture/'+n+'.pdf'));
+
+const T4 = '04. JDBC/';
+res('jdbc-asm','pdf','JDBC_Assignment.pdf',T4+'Assignment and Labs/JDBC_Assignment.pdf');
+res('jdbc-srs','pdf','BikeStores_SRS V1.0.pdf',T4+'Assignment and Labs/BikeStores_SRS V1.0.pdf');
+res('jdbc-task','sheet','BikeStores_Task.xlsx',T4+'Assignment and Labs/BikeStores_Task.xlsx');
+res('jdbc-schema','code','bikestores_schema.sql',T4+'Assignment and Labs/bikestores_schema.sql');
+res('jdbc-l1','pdf','Session01_JDBC',T4+'Lecture/Session01_JDBC.pdf');
+res('jdbc-l2','pdf','Session02_Advanced JDBC',T4+'Lecture/Session02_Advanced JDBC.pdf');
+
+const T5 = '05. API/';
+res('api-asm','pdf','APIs_Assignment.pdf',T5+'Assignment and Labs/APIs_Assignment.pdf');
+res('api-jwt','code','JwtSecretGenerator.java',T5+'Assignment and Labs/JwtSecretGenerator.java');
+[['api-l1','Session01_APIs & Spring core'],['api-l2','Session02_Spring Data JPA'],['api-l3','Session03_Spring Data JPA (cont)'],
+ ['api-l45','Session04&05_Spring Security'],['api-l6','Session06_Unit Test']]
+  .forEach(([id,n]) => res(id,'pdf',n,T5+'Lecture/'+n+'.pdf'));
+
+const T6 = '06. MOCKs/Assignment and Labs/';
+res('mock-event','pdf','Event Booking App_API Specs_V1.0.pdf',T6+'Event Booking App_API Specs_V1.0.pdf');
+res('mock-pft','pdf','PFT_API Specs V1.1.pdf',T6+'PFT_API Specs V1.1.pdf');
+res('mock-apidocs','pdf','R2S_API docs.pdf',T6+'R2S_API docs.pdf');
+res('mock-git','pdf','R2S_Git_Flow.pdf',T6+'R2S_Git_Flow.pdf');
+res('mock-plan','sheet','Task plan.xlsx',T6+'Task plan.xlsx');
+
+function recs(prefix, folder, cls, list){
+  return list.map(s => {
+    const [d,t] = s.split('_');
+    const id = prefix + '-v' + d.slice(4) + t.slice(0,4);
+    res(id,'video','Ghi hình '+d.slice(6,8)+'/'+d.slice(4,6)+' · '+t.slice(0,2)+':'+t.slice(2,4), folder+'Recordings/'+cls+'-'+s+'-Meeting Recording.mp4');
+    return id;
+  });
+}
+const V = {
+  o1: recs('oop',T3,'Class_03',['20260105_190254','20260105_204824','20260105_213126']),
+  o2: recs('oop',T3,'Class_03',['20260107_190117','20260107_205029','20260107_220107']),
+  o3: recs('oop',T3,'Class_03',['20260109_190232']),
+  o4: recs('oop',T3,'Class_03',['20260112_190247','20260112_205817']),
+  o5: recs('oop',T3,'Class_03',['20260114_190148','20260114_205115']),
+  o6: recs('oop',T3,'Class_03',['20260116_185954','20260116_215858']),
+  j1: recs('jdbc',T4,'Class_04',['20260119_190226','20260119_202720']),
+  j2: recs('jdbc',T4,'Class_04',['20260123_190032']),
+  a1: recs('api',T5,'Class_05',['20260126_190111','20260126_205722']),
+  a2: recs('api',T5,'Class_05',['20260128_190200']),
+  a3: recs('api',T5,'Class_05',['20260130_190420']),
+  a4: recs('api',T5,'Class_05',['20260202_190159','20260202_214655']),
+  a5: recs('api',T5,'Class_05',['20260204_190124']),
+  a6: recs('api',T5,'Class_05',['20260206_190800'])
+};
+
+/* ---------- Plan ---------- */
+const PREP = t => ({m:'prep', tag:'Chuẩn bị review', t});
+const WEEKS = [
+ {n:1, title:'Database, bắt đầu C', r2s:'Day 1–6', days:[
+  {d:'2026-12-12', h:6, items:[
+    {m:'extra', tag:'Cài đặt', t:'Cài 6 công cụ theo file Guide: MySQL 8, MySQL Workbench, VS Code, JDK 17, IntelliJ IDEA, Postman.', res:['guide','db-docker','db-guide']},
+    {m:'db', tag:'Day 1', t:'Create Database, Create Table, Insert. Tạo DB "Sales" và "BikeStores", thêm dữ liệu.', doc:'Database_Assignment.pdf, trang 2', out:['bikestore.sql'], res:['db-yt','db-l1','db-asm']},
+    {m:'db', tag:'Day 2', t:'Update, Delete, Select. Viết 6 câu query cho "Sales" và 14 câu cho "BikeStores".', doc:'Database_Assignment.pdf, trang 6', out:['select.sql'], res:['db-l2']}]},
+  {d:'2026-12-13', h:3, items:[
+    {m:'db', tag:'Day 3', t:'Inner Join, Outer Join. Viết 5 câu join cho "Sales" và 13 câu cho "BikeStores".', doc:'Database_Assignment.pdf, trang 9', out:['joins.sql'], res:['db-l3']}]},
+  {d:'2026-12-14', h:3, items:[
+    {m:'db', tag:'Day 4', t:'Function, Stored Procedure, Trigger. Tạo DB "sms" và viết 10 câu SQL.', doc:'Database_Assignment.pdf, trang 14', out:['final.sql'], res:['db-l4']}]},
+  {d:'2026-12-15', h:3, items:[
+    {m:'c', tag:'Day 5', t:'Biến, hằng số, kiểu dữ liệu: 6 bài.', doc:'C_Assignment.pdf, trang 2', out:['session_01.c'], res:['c-yt','c-l1','c-asm']}]},
+  {d:'2026-12-16', h:3, items:[
+    {m:'c', tag:'Day 6', t:'if, switch-case: 6 bài.', doc:'C_Assignment.pdf, trang 3', out:['session_02.c'], res:['c-l2']},
+    PREP('Đẩy 4 file SQL lên, ghi lại câu hỏi cho mentor.')]},
+  {d:'2026-12-17', h:1, review:{title:'Database (Day 1–4)', mins:'Mentor chấm 10 phút', req:true}}
+ ]},
+ {n:2, title:'Xong C, vào OOP', r2s:'Day 7–13', days:[
+  {d:'2026-12-18', h:3, items:[
+    {m:'c', tag:'Day 7', t:'Vòng lặp while, do-while, for: 7 bài.', doc:'C_Assignment.pdf, trang 5', out:['session_03.c'], res:['c-l3']}]},
+  {d:'2026-12-19', h:6, items:[
+    {m:'c', tag:'Day 8', t:'Mảng: khai báo, nhập, duyệt, tìm kiếm: 8 bài.', doc:'C_Assignment.pdf, trang 6', out:['session_04.c'], res:['c-l4']},
+    {m:'c', tag:'Day 9', t:'Hàm: khai báo, gọi hàm: 3 bài.', doc:'C_Assignment.pdf, trang 7', out:['session_05.c'], res:['c-l5']}]},
+  {d:'2026-12-20', h:3, items:[
+    {m:'c', tag:'Day 10', t:'Bài ôn tập toàn bộ kiến thức C.', doc:'C_Assignment.pdf, trang 8', out:['final.c'], res:['c-asm']}]},
+  {d:'2026-12-21', h:3, items:[
+    {m:'oop', tag:'Day 11', t:'Câu lệnh và toán tử cơ bản của Java, Class và Object: 2 bài.', doc:'JP_Assignment.pdf, trang 2', java:['Circle','Test','Student','StudentManagement'], res:['oop-l0','oop-l1','oop-asm',...V.o1]}]},
+  {d:'2026-12-22', h:3, items:[
+    {m:'oop', tag:'Day 12', t:'Constructor, Access Modifier, Array of Object: 2 bài.', doc:'JP_Assignment.pdf, trang 4', java:['Book','Library','Trainee','TraineeForm','TrainingManagement'], res:['oop-l2',...V.o2]}]},
+  {d:'2026-12-23', h:3, items:[
+    {m:'oop', tag:'Day 13', t:'Encapsulation, Inheritance: quản lý Antique Shop.', doc:'JP_Assignment.pdf, trang 13', java:['Item','Vase','Statue','Painting','ItemList','AntiqueShop'], res:['oop-l3',...V.o3]},
+    PREP('Đẩy bài C lên, ghi lại câu hỏi.')]},
+  {d:'2026-12-24', h:1, review:{title:'C (Day 5–10), kèm phần OOP đã làm', mins:'Mentor chấm 10 phút', req:true, note:'Giáng sinh: mentor có thể hoãn, khi đó mang bài sang buổi sau.'}}
+ ]},
+ {n:3, title:'Xong OOP, JDBC', r2s:'Day 14–18', days:[
+  {d:'2026-12-25', h:3, items:[
+    {m:'oop', tag:'Day 14', t:'Polymorphism, Abstraction: quản lý Product.', doc:'JP_Assignment.pdf, trang 21', java:['Product','Electronics','Clothing','Program'], res:['oop-l4',...V.o4]}]},
+  {d:'2026-12-26', h:6, items:[
+    {m:'oop', tag:'Day 15', t:'Xử lý ngoại lệ (Exception): quản lý Product nâng cao.', doc:'JP_Assignment.pdf, trang 24', java:['Product','ProductNotFoundException','ProductManagement','Program'], res:['oop-l5',...V.o5]},
+    {m:'oop', tag:'Day 16', t:'Collections Framework, Stream API: ứng dụng quản lý đào tạo.', doc:'JP_Assignment.pdf, trang 27', java:['Course','Constants','ScannerUtil','Validator','ValidationException','CourseManagement'], res:['oop-l6','oop-cheat',...V.o6]}]},
+  {d:'2026-12-27', h:3, items:[
+    {m:'extra', tag:'Bổ sung', t:'Generics, Lambda, Optional, equals và hashCode. Lộ trình R2S chưa có phần này.', res:['oop-cheat']}]},
+  {d:'2026-12-28', h:3, items:[
+    {m:'jdbc', tag:'Day 17', t:'Các bước triển khai JDBC với MySQL: ứng dụng Sales App.', doc:'JDBC_Assignment.pdf, trang 2', java:['Customer','CustomerDAO','CustomerForm','SalesManagement'], res:['jdbc-l1','jdbc-asm','jdbc-srs','jdbc-schema',...V.j1]}]},
+  {d:'2026-12-29', h:3, items:[
+    {m:'jdbc', tag:'Day 18', t:'Sales App nâng cao.', doc:'JDBC_Assignment.pdf, trang 12', java:['Employee','EmployeeDAO','EmployeeForm','SalesManagement'], res:['jdbc-l2','jdbc-task',...V.j2]}]},
+  {d:'2026-12-30', h:3, items:[
+    {m:'extra', tag:'Bổ sung', t:'Chuẩn bị cho Spring: Git flow (branch, pull request), HTTP, REST, JSON, Postman, Maven.', res:['mock-git']},
+    PREP('Đẩy bài OOP và JDBC lên, ghi lại câu hỏi.')]},
+  {d:'2026-12-31', h:1, review:{title:'OOP (Day 11–16) và JDBC (Day 17–18)', mins:'Mentor chấm 20 phút mỗi phần', req:true, note:'Giao thừa: nếu hoãn, mang bài sang ngày 7/1.'}}
+ ]},
+ {n:4, title:'Spring Boot cơ bản', r2s:'Day 19–21', days:[
+  {d:'2027-01-01', off:'Nghỉ Tết Dương lịch'},
+  {d:'2027-01-02', h:6, items:[
+    {m:'spring', tag:'Day 19', t:'Spring Core, IoC, Dependency Injection, RESTful API, JSON, HTTP methods, Maven, cấu trúc dự án Spring. Lab 1: Employee CRUD.', doc:'APIs_Assignment.pdf, trang 2', res:['api-l1','api-asm',...V.a1]}]},
+  {d:'2027-01-03', h:3, items:[
+    {m:'spring', tag:'Day 19', t:'Lab 2: hoàn thiện Employee CRUD Module.', java:['EmployeeController','EmployeeService','EmployeeRepository','Employee','EmployeeRequestDTO','EmployeeResponseDTO','ResourceNotFoundException','ApiError','GlobalExceptionHandler'], res:['api-asm']}]},
+  {d:'2027-01-04', h:3, items:[
+    {m:'spring', tag:'Day 20', t:'ORM, Spring Data JPA. Lab 3: Customer CRUD, phần 1.', doc:'APIs_Assignment.pdf, trang 11', res:['api-l2',...V.a2]}]},
+  {d:'2027-01-05', h:3, items:[
+    {m:'spring', tag:'Day 20', t:'Lab 3: hoàn thiện Customer CRUD Module.', java:['CustomerController','CustomerService','CustomerServiceImpl','CustomerRepository','Customer','CustomerRequest','CustomerResponse','BusinessException'], res:['api-asm']}]},
+  {d:'2027-01-06', h:3, items:[
+    {m:'spring', tag:'Day 21', t:'Hibernate, Joins. Lab 4: Order CRUD, phần 1.', doc:'APIs_Assignment.pdf', res:['api-l3',...V.a3]},
+    PREP('Đẩy Lab 1–3 lên, ghi lại chỗ chưa hiểu.')]},
+  {d:'2027-01-07', h:1, review:{title:'Tiến độ Spring (Lab 1–3)', mins:'Không bắt buộc theo R2S', req:false, note:'Dùng buổi này để hỏi mentor sớm.'}}
+ ]},
+ {n:5, title:'Security và Unit test', r2s:'Day 21–23', days:[
+  {d:'2027-01-08', h:3, items:[
+    {m:'spring', tag:'Day 21', t:'Lab 4: hoàn thiện Order CRUD Module.', java:['OrderController','OrderService','OrderServiceImpl','OrderRepository','Order','OrderRequest','OrderResponse'], res:['api-asm']}]},
+  {d:'2027-01-09', h:6, items:[
+    {m:'sec', tag:'Day 22', t:'Spring Security Fundamentals. Làm chức năng đăng ký, đăng nhập.', doc:'APIs_Assignment.pdf', res:['api-l45',...V.a4]}]},
+  {d:'2027-01-10', h:3, items:[
+    {m:'sec', tag:'Day 22', t:'Tạo JWT và filter xác thực.', res:['api-jwt',...V.a5]}]},
+  {d:'2027-01-11', h:3, items:[
+    {m:'sec', tag:'Day 22', t:'Phân quyền theo role.', java:['LoginDTO','TokenExpiredException','JwtTokenProvider','InvalidTokenException','InvalidCredentialsException','UserController','AuthFilter','SecurityConfig'], res:['api-asm']}]},
+  {d:'2027-01-12', h:3, items:[
+    {m:'sec', tag:'Day 23', t:'Unit test cho service.', doc:'APIs_Assignment.pdf', res:['api-l6',...V.a6]}]},
+  {d:'2027-01-13', h:3, items:[
+    {m:'sec', tag:'Day 23', t:'Unit test cho controller.', java:['EmployeeControllerTests','CustomerController','OrderController'], res:['api-asm']},
+    PREP('Đẩy toàn bộ phần Spring lên, chạy lại test.')]},
+  {d:'2027-01-14', h:1, review:{title:'Spring hoàn chỉnh (Day 19–23)', mins:'Mentor chấm 30 phút', req:true}}
+ ]},
+ {n:6, title:'Mini project, giai đoạn 1', r2s:'Day 24–28', days:[
+  {d:'2027-01-15', h:3, items:[
+    {m:'extra', tag:'Bổ sung', t:'Validation (@Valid), Swagger/OpenAPI, phân trang.', res:['mock-apidocs']}]},
+  {d:'2027-01-16', h:6, items:[
+    {m:'mp', tag:'Day 24', t:'Đọc tài liệu đặc tả API, lên plan, tạo git repo, setup project.', doc:'Tài liệu đặc tả API spec (thư mục 06. MOCKs)', res:['mock-event','mock-pft','mock-plan','mock-git']}]},
+  {d:'2027-01-17', h:3, items:[{m:'mp', tag:'Dự án', t:'Tính năng 1.'}]},
+  {d:'2027-01-18', h:3, items:[{m:'mp', tag:'Dự án', t:'Tính năng 1: viết test, thử bằng Postman.'}]},
+  {d:'2027-01-19', h:3, items:[{m:'mp', tag:'Dự án', t:'Tính năng 2.'}]},
+  {d:'2027-01-20', h:3, items:[
+    {m:'mp', tag:'Dự án', t:'Tính năng 2: viết test.', outText:'link git repo chứa 1–2 tính năng đã xong'},
+    PREP('Gửi link repo cho mentor.')]},
+  {d:'2027-01-21', h:1, review:{title:'Mini project, giai đoạn 1', mins:'Mentor chấm 30 phút', req:true}}
+ ]},
+ {n:7, title:'Mini project, giai đoạn 2', r2s:'Day 29–33', days:[
+  {d:'2027-01-22', h:3, items:[{m:'mp', tag:'Dự án', t:'Sửa theo góp ý buổi review.'}]},
+  {d:'2027-01-23', h:6, items:[{m:'mp', tag:'Dự án', t:'Tính năng 3.'}]},
+  {d:'2027-01-24', h:3, items:[{m:'mp', tag:'Dự án', t:'Tính năng 3: viết test.'}]},
+  {d:'2027-01-25', h:3, items:[{m:'mp', tag:'Dự án', t:'Tính năng 4.'}]},
+  {d:'2027-01-26', h:3, items:[{m:'mp', tag:'Dự án', t:'Tính năng 4: viết test.'}]},
+  {d:'2027-01-27', h:3, items:[
+    {m:'mp', tag:'Dự án', t:'Thử toàn bộ API bằng Postman.', outText:'đẩy code lên nhánh tương ứng'},
+    PREP('Gửi link cho mentor.')]},
+  {d:'2027-01-28', h:1, review:{title:'Mini project, giai đoạn 2', mins:'Mentor chấm 30 phút', req:true}}
+ ]},
+ {n:8, title:'Mini project, giai đoạn 3', r2s:'Day 34–38', days:[
+  {d:'2027-01-29', h:3, items:[{m:'mp', tag:'Dự án', t:'Sửa theo góp ý buổi review.'}]},
+  {d:'2027-01-30', h:6, items:[{m:'mp', tag:'Dự án', t:'Các tính năng cuối.'}]},
+  {d:'2027-01-31', h:3, items:[{m:'mp', tag:'Dự án', t:'Tính năng cuối: viết test.'}]},
+  {d:'2027-02-01', h:3, items:[{m:'mp', tag:'Dự án', t:'Bổ sung unit test, rà soát xử lý lỗi.'}]},
+  {d:'2027-02-02', h:3, items:[{m:'mp', tag:'Dự án', t:'Viết README, tài liệu Swagger, dọn code.'}]},
+  {d:'2027-02-03', h:3, items:[
+    {m:'mp', tag:'Dự án', t:'Chạy lại toàn bộ.', outText:'đẩy code lên nhánh tương ứng'},
+    PREP('Gửi link cho mentor.')]},
+  {d:'2027-02-04', h:1, review:{title:'Review chốt mini project', mins:'Mentor chấm 30 phút', req:true, note:'Trước Tết Nguyên đán (mùng 1 là thứ Bảy 6/2).'}}
+ ]}
+];
+
+const LIBRARY = [
+  {m:'db', title:'Topic 01 · Database', folder:T1, groups:[['Bài tập',['db-asm']],['Bài giảng',['db-l1','db-l2','db-l3','db-l4']],['Video',['db-yt']],['Khác',['db-guide','db-docker']]]},
+  {m:'c', title:'Topic 02 · Lập trình C', folder:T2, groups:[['Bài tập',['c-asm']],['Bài giảng',['c-l1','c-l2','c-l3','c-l4','c-l5']],['Video',['c-yt']]]},
+  {m:'oop', title:'03 · OOP Java', folder:T3, groups:[['Bài tập',['oop-asm']],['Bài giảng',['oop-l0','oop-l1','oop-l2','oop-l3','oop-l4','oop-l5','oop-l6','oop-cheat']],['Video ghi hình',[].concat(V.o1,V.o2,V.o3,V.o4,V.o5,V.o6)]]},
+  {m:'jdbc', title:'04 · JDBC', folder:T4, groups:[['Bài tập',['jdbc-asm','jdbc-srs','jdbc-task','jdbc-schema']],['Bài giảng',['jdbc-l1','jdbc-l2']],['Video ghi hình',[].concat(V.j1,V.j2)]]},
+  {m:'spring', title:'05 · API (Spring Boot)', folder:T5, groups:[['Bài tập',['api-asm','api-jwt']],['Bài giảng',['api-l1','api-l2','api-l3','api-l45','api-l6']],['Video ghi hình',[].concat(V.a1,V.a2,V.a3,V.a4,V.a5,V.a6)]]},
+  {m:'mp', title:'06 · MOCKs (mini project)', folder:'06. MOCKs/', groups:[['Đề và đặc tả API',['mock-event','mock-pft','mock-apidocs']],['Quy trình',['mock-git','mock-plan']]]},
+  {m:'extra', title:'Chung', folder:'Chung/', groups:[['Tài liệu chung',['calendar','guide']]]}
+];
+
+const HOURS = [['Database',8,12,'db'],['Lập trình C',12,18,'c'],['OOP Java Core',16,22,'oop'],['JDBC',6,8,'jdbc'],['Spring Boot đến Unit test',19,28,'spring'],['Mini project',60,72,'mp']];
+
+/* ---------- Dates ---------- */
+const DOW = ['CN','T2','T3','T4','T5','T6','T7'];
+const DOW_FULL = ['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const P = s => { const a = s.split('-').map(Number); return new Date(a[0], a[1]-1, a[2]); };
+const START = P('2026-12-12');
+const AXIS = 58; // 12/12/2026 .. 7/2/2027
+const di = s => Math.round((P(s) - START) / 864e5);
+const dm = s => { const x = P(s); return x.getDate() + '/' + (x.getMonth()+1); };
+const keyOf = s => 'day-' + s.replace(/-/g,'');
+const iso = x => x.getFullYear() + '-' + String(x.getMonth()+1).padStart(2,'0') + '-' + String(x.getDate()).padStart(2,'0');
+const today = new Date(); today.setHours(0,0,0,0);
+const TODAY = iso(today);
+const ti = Math.round((today - START) / 864e5);
+
+const ALL_DAYS = WEEKS.flatMap(w => w.days.map(d => Object.assign({week:w.n}, d)));
+const STUDY_DAYS = ALL_DAYS.filter(d => !d.off);
+const REVIEWS = ALL_DAYS.filter(d => d.review);
+
+/* ---------- Icons ---------- */
+const SVG = (body, cls) => '<svg class="' + (cls||'ic') + '" viewBox="0 0 16 16" aria-hidden="true">' + body + '</svg>';
+const ICON = {
+  pdf: SVG('<path d="M4 1.5h5l3 3v10H4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 1.5v3h3M6 8.5h4M6 11h4" fill="none" stroke="currentColor" stroke-width="1.3"/>'),
+  doc: SVG('<path d="M4 1.5h5l3 3v10H4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 1.5v3h3" fill="none" stroke="currentColor" stroke-width="1.3"/>'),
+  video: SVG('<rect x="1.5" y="3" width="13" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6.5 5.8v4.4L10.3 8z" fill="currentColor"/>'),
+  yt: SVG('<rect x="1" y="3" width="14" height="10" rx="3" fill="currentColor"/><path d="M6.5 5.6v4.8L10.6 8z" fill="#fff"/>'),
+  sheet: SVG('<rect x="2" y="2" width="12" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 6h12M2 10h12M6 2v12" stroke="currentColor" stroke-width="1.3"/>'),
+  code: SVG('<path d="M5.5 4L2 8l3.5 4M10.5 4L14 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>')
+};
+const CHECK = SVG('<path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>','seen-mark');
+
+/* ---------- Render ---------- */
+function hrefFor(r){
+  if (r.kind === 'video') return videoUrl(r.path);
+  if (r.kind === 'yt') return folderUrl(r.path);
+  return fileUrl(r.path);
+}
+function resHTML(id){
+  const r = R[id]; if (!r) return '';
+  const label = r.kind === 'yt' ? r.title + ' (mở thư mục)' : r.title;
+  let h = '<span class="res k-' + r.kind + '" data-res="' + id + '"><a href="' + esc(hrefFor(r)) + '" target="_blank" rel="noopener" title="' + esc(r.title) + '">'
+        + ICON[r.kind] + '<span class="res-t">' + esc(label) + '</span>' + CHECK + '</a>';
+  if (r.kind === 'yt') h += '<button type="button" class="yt-edit" data-yt="' + id + '">Dán link</button>';
+  return h + '</span>';
+}
+const resRow = ids => ids && ids.length ? '<div class="res-row">' + ids.map(resHTML).join('') + '</div>' : '';
+const checkBox = (key, label) => '<label class="check"><input type="checkbox" id="chk-' + key + '" data-key="' + key + '"><span>' + label + '</span></label>';
+
+function itemHTML(it){
+  let out = '';
+  if (it.java) out = '<p class="out">Nộp (.java): ' + it.java.map(f => '<code>' + esc(f) + '</code>').join('') + '</p>';
+  else if (it.out) out = '<p class="out">Nộp: ' + it.out.map(f => '<code>' + esc(f) + '</code>').join('') + '</p>';
+  else if (it.outText) out = '<p class="out">Nộp: ' + esc(it.outText) + '</p>';
+  const doc = it.doc ? '<p class="doc">Đề bài: ' + esc(it.doc) + '</p>' : '';
+  return '<div class="task m-' + it.m + '"><span class="badge">' + esc(it.tag) + '</span><div class="task-main"><p class="task-t">' + esc(it.t) + '</p>' + doc + out + resRow(it.res) + '</div></div>';
+}
+function dayHTML(day){
+  const x = P(day.d), key = keyOf(day.d);
+  const dateCol = '<div class="day-date"><b>' + DOW[x.getDay()] + '</b><span>' + dm(day.d) + '</span>' + (day.d === TODAY ? '<br><span class="today-pill">Hôm nay</span>' : '') + '</div>';
+  const cls = 'day' + (day.d === TODAY ? ' today' : '');
+  if (day.off) return '<li class="' + cls + ' off" id="d-' + day.d + '">' + dateCol + '<div class="day-body"><p class="off-t">' + esc(day.off) + '</p></div><div class="day-side"></div></li>';
+  if (day.review){
+    const r = day.review;
+    return '<li class="' + cls + ' review" id="d-' + day.d + '">' + dateCol + '<div class="day-body"><p class="review-tag">Review tối thứ Năm' + (r.req ? '' : ' · tự chọn') + '</p>'
+      + '<p class="review-title">' + esc(r.title) + '</p><p class="review-meta">' + esc(r.mins) + '. Trước buổi review dành khoảng 1 giờ chạy lại bài và ghi câu hỏi.</p>'
+      + (r.note ? '<p class="note">' + esc(r.note) + '</p>' : '') + '</div><div class="day-side"><span class="hrs">1 giờ + review</span>' + checkBox(key, 'Đã review') + '</div></li>';
+  }
+  return '<li class="' + cls + '" id="d-' + day.d + '">' + dateCol + '<div class="day-body">' + day.items.map(itemHTML).join('') + '</div><div class="day-side"><span class="hrs">' + day.h + ' giờ</span>' + checkBox(key, 'Xong') + '</div></li>';
+}
+function weekHTML(w){
+  const mods = [...new Set(w.days.flatMap(d => (d.items || []).map(i => i.m)))].filter(m => MODS[m]);
+  const hrs = w.days.reduce((a, d) => a + (d.h || 0), 0);
+  const first = w.days[0].d, last = w.days[w.days.length-1].d;
+  return '<article class="week" id="tuan-' + w.n + '"><header class="week-head"><div class="week-no"><small>Tuần</small>' + w.n + '</div><div><h3>' + esc(w.title) + '</h3>'
+    + '<p class="week-meta">' + dm(first) + ' – ' + dm(last) + ' · khoảng ' + hrs + ' giờ · theo R2S: ' + w.r2s + '</p>'
+    + '<div class="mods">' + mods.map(m => '<span class="mod-chip m-' + m + '">' + MODS[m] + '</span>').join('') + '</div></div>'
+    + '<div class="week-prog"><span data-wprog="' + w.n + '">0/0 ngày</span><div class="meter"><i data-wbar="' + w.n + '"></i></div></div></header>'
+    + '<ol class="days">' + w.days.map(dayHTML).join('') + '</ol></article>';
+}
+
+function render(){
+  // Cadence
+  const cad = [['T6','3 giờ','Học'],['T7','6 giờ','Học'],['CN','3 giờ','Học, bù bài'],['T2','3 giờ','Học'],['T3','3 giờ','Học'],['T4','3 giờ','Học, gửi bài'],['T5','1 giờ','Review tối','rv']];
+  document.getElementById('cadence').innerHTML = cad.map(c => '<div class="cad' + (c[3] ? ' rv' : '') + '"><b>' + c[0] + '</b><span>' + c[1] + '</span><small>' + c[2] + '</small></div>').join('');
+
+  // Gantt
+  const pct = i => (i / AXIS * 100).toFixed(3) + '%';
+  const rows = [
+    ['db','Database',[['2026-12-12','2026-12-14']]],
+    ['c','Lập trình C',[['2026-12-15','2026-12-20']]],
+    ['oop','OOP Java Core',[['2026-12-21','2026-12-26']]],
+    ['jdbc','JDBC',[['2026-12-28','2026-12-29']]],
+    ['spring','Spring Boot, JPA',[['2027-01-02','2027-01-08']]],
+    ['sec','Security, Unit test',[['2027-01-09','2027-01-13']]],
+    ['mp','Mini project',[['2027-01-16','2027-02-03']]],
+    ['extra','Bổ sung ngoài R2S',[['2026-12-27','2026-12-27'],['2026-12-30','2026-12-30'],['2027-01-15','2027-01-15']]]
+  ];
+  let g = '<div class="g-row g-head"><span></span><div class="g-track">'
+    + WEEKS.map(w => { const a = di(w.days[0].d), b = di(w.days[w.days.length-1].d); return '<a class="g-seg" href="#tuan-' + w.n + '" style="left:' + pct(a) + ';width:' + pct(b-a+1) + '">Tuần ' + w.n + '</a>'; }).join('')
+    + '<span class="g-seg tet" style="left:' + pct(di('2027-02-05')) + ';width:' + pct(3) + '">Tết</span></div></div>';
+  g += '<div class="g-row g-head"><span class="g-label">Review</span><div class="g-track">' + REVIEWS.map(r => '<span class="g-rv" style="left:' + pct(di(r.d) + 0.5) + '"><i></i>' + dm(r.d) + '</span>').join('') + '</div></div>';
+  g += rows.map(([m, label, spans]) => '<div class="g-row m-' + m + '"><span class="g-label"><i></i>' + label + '</span><div class="g-track">'
+        + spans.map(([a, b]) => '<span class="g-bar" title="' + label + ': ' + dm(a) + ' – ' + dm(b) + '" style="left:' + pct(di(a)) + ';width:' + pct(di(b) - di(a) + 1) + '"></span>').join('')
+        + '</div></div>').join('');
+  let ov = '<div class="g-overlay">';
+  ov += '<span class="g-off" style="left:' + pct(di('2027-01-01')) + ';width:' + pct(1) + '"></span>';
+  ov += '<span class="g-off" style="left:' + pct(di('2027-02-05')) + ';width:' + pct(3) + '"></span>';
+  ov += REVIEWS.map(r => '<span class="g-line" style="left:' + pct(di(r.d) + 0.5) + '"></span>').join('');
+  if (ti >= 0 && ti < AXIS) ov += '<span class="g-today" style="left:' + pct(ti + 0.5) + '"><span>Hôm nay</span></span>';
+  ov += '</div>';
+  document.getElementById('gantt').innerHTML = g + ov;
+
+  // Reviews
+  document.getElementById('reviews').innerHTML = REVIEWS.map((d, i) =>
+    '<a class="rv" href="#d-' + d.d + '" data-rv="' + d.d + '"><div class="rv-top"><span class="rv-date">' + DOW_FULL[P(d.d).getDay()] + ' ' + dm(d.d) + '</span><span class="rv-n">R' + (i+1) + '</span></div>'
+    + '<p class="rv-title">' + esc(d.review.title) + '</p><p class="rv-meta">' + esc(d.review.mins) + '</p><span class="pill" data-rvstate="' + d.d + '"></span></a>').join('');
+
+  // Weeks
+  document.getElementById('week-jump').innerHTML = WEEKS.map(w => '<a href="#tuan-' + w.n + '" data-wj="' + w.n + '">Tuần ' + w.n + ' · ' + dm(w.days[0].d) + '</a>').join('');
+  document.getElementById('weeks').innerHTML = WEEKS.map(weekHTML).join('');
+
+  // Library
+  document.getElementById('lib').innerHTML = LIBRARY.map((L, i) => {
+    const ids = L.groups.flatMap(g => g[1]);
+    return '<div class="lib-card m-' + L.m + '"><div class="lib-head"><h3>' + esc(L.title) + '</h3><span class="lib-count" data-libcount="' + i + '">0/' + ids.length + ' đã mở</span></div>'
+      + L.groups.map(([name, list]) => '<div class="lib-group"><h4>' + esc(name) + '</h4>' + resRow(list) + '</div>').join('')
+      + '<a class="folder-link" href="' + esc(folderUrl(L.folder)) + '" target="_blank" rel="noopener">Mở thư mục trên Teams →</a></div>';
+  }).join('');
+
+  // Hours chart (0–80 h)
+  const MAX = 80;
+  document.getElementById('hours').innerHTML = HOURS.map(([l, a, b, m]) =>
+    '<div class="hr-row m-' + m + '"><span>' + l + '</span><span class="hr-track"><i class="lo" style="width:' + (a/MAX*100) + '%"></i><i class="hi" style="left:' + (a/MAX*100) + '%;width:' + ((b-a)/MAX*100) + '%"></i></span><span class="hr-v">' + a + '–' + b + ' giờ</span></div>').join('')
+    + '<div class="hr-axis"><span></span><div><span>0</span><span>20</span><span>40</span><span>60</span><span>80 giờ</span></div><span></span></div>';
+
+  // Today status
+  const status = document.getElementById('status');
+  const lastReview = REVIEWS[REVIEWS.length-1].d;
+  if (ti < 0){
+    status.textContent = 'Bắt đầu thứ Bảy 12/12 · còn ' + (-ti) + ' ngày';
+  } else if (TODAY <= lastReview){
+    const wk = WEEKS.find(w => w.days[w.days.length-1].d >= TODAY);
+    const nx = REVIEWS.find(r => r.d >= TODAY);
+    const n = di(nx.d) - ti;
+    status.textContent = 'Đang ở tuần ' + wk.n + ' · review tiếp theo ' + DOW_FULL[4].toLowerCase() + ' ' + dm(nx.d) + (n === 0 ? ' (tối nay)' : ' (còn ' + n + ' ngày)');
+    document.querySelector('[data-wj="' + wk.n + '"]').classList.add('cur');
+  } else {
+    status.textContent = 'Đã qua buổi review chốt ngày 4/2';
+  }
+  const todayRow = document.getElementById('d-' + TODAY);
+  const goBtn = document.getElementById('go-today');
+  if (todayRow){ goBtn.hidden = false; goBtn.addEventListener('click', () => todayRow.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'})); }
+  else if (ti < 0){ goBtn.hidden = false; goBtn.textContent = 'Xem ngày đầu tiên'; goBtn.addEventListener('click', () => document.getElementById('d-2026-12-12').scrollIntoView({block:'start'})); }
+}
+
+/* ---------- Progress state ---------- */
+let S = {};
+let mode = 'connecting';
+let DB = null;
+const LS_KEY = 'r2s-java-8w-progress-v1';
+function loadLocal(){ try { S = JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {}; } catch (e) { S = {}; } }
+function saveLocal(){ try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} }
+const validYt = u => { try { const x = new URL(u); return x.protocol === 'https:' && /(^|\.)youtube\.com$|^youtu\.be$/.test(x.hostname); } catch (e) { return false; } };
+
+function setSync(text){ document.getElementById('sync').textContent = text; }
+
+const pending = {};
+function write(key, val){
+  if (val) S[key] = val; else delete S[key];
+  updateUI();
+  if (mode !== 'db'){ saveLocal(); return; }
+  const prev = pending[key] || Promise.resolve();
+  pending[key] = prev.then(() => {
+    const ref = DB.db.doc(DB.base + '/' + key);
+    return val ? ref.set(Object.assign({key}, val)) : ref.delete();
+  }).catch(() => setSync('Chưa lưu được thay đổi vừa rồi. Kiểm tra kết nối và thử lại.'));
+}
+
+function updateUI(){
+  document.querySelectorAll('input[data-key]').forEach(cb => {
+    const on = !!S[cb.dataset.key];
+    cb.checked = on;
+    const li = cb.closest('.day'); if (li) li.classList.toggle('done', on);
+  });
+  document.querySelectorAll('.res[data-res]').forEach(el => {
+    const id = el.dataset.res, r = R[id];
+    el.classList.toggle('seen', !!S['seen-' + id]);
+    if (r && r.kind === 'yt'){
+      const L = S['link-' + id], a = el.querySelector('a'), t = el.querySelector('.res-t');
+      if (L && validYt(L.url)){ a.href = L.url; t.textContent = r.title; el.querySelector('.yt-edit').textContent = 'Sửa link'; }
+      else { a.href = folderUrl(r.path); t.textContent = r.title + ' (mở thư mục)'; el.querySelector('.yt-edit').textContent = 'Dán link'; }
+    }
+  });
+  WEEKS.forEach(w => {
+    const ds = w.days.filter(d => !d.off), done = ds.filter(d => S[keyOf(d.d)]).length;
+    document.querySelector('[data-wprog="' + w.n + '"]').textContent = done + '/' + ds.length + ' ngày';
+    document.querySelector('[data-wbar="' + w.n + '"]').style.width = (done / ds.length * 100) + '%';
+  });
+  const doneAll = STUDY_DAYS.filter(d => S[keyOf(d.d)]).length;
+  document.getElementById('overall-text').textContent = doneAll + '/' + STUDY_DAYS.length + ' ngày · ' + Math.round(doneAll / STUDY_DAYS.length * 100) + '%';
+  document.getElementById('overall-bar').style.width = (doneAll / STUDY_DAYS.length * 100) + '%';
+  const nextRv = REVIEWS.find(r => r.d >= TODAY && !S[keyOf(r.d)]);
+  REVIEWS.forEach(r => {
+    const pill = document.querySelector('[data-rvstate="' + r.d + '"]');
+    const card = pill.closest('.rv');
+    card.classList.remove('is-next');
+    if (S[keyOf(r.d)]) { pill.className = 'pill done'; pill.textContent = 'Đã review'; }
+    else if (r.d < TODAY) { pill.className = 'pill late'; pill.textContent = 'Chưa đánh dấu'; }
+    else if (nextRv && nextRv.d === r.d) { pill.className = 'pill next'; pill.textContent = 'Sắp tới'; card.classList.add('is-next'); }
+    else { pill.className = 'pill'; pill.textContent = r.review.req ? 'Bắt buộc' : 'Tự chọn'; }
+  });
+  LIBRARY.forEach((L, i) => {
+    const ids = L.groups.flatMap(g => g[1]);
+    document.querySelector('[data-libcount="' + i + '"]').textContent = ids.filter(id => S['seen-' + id]).length + '/' + ids.length + ' đã mở';
+  });
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('change', e => {
+  const cb = e.target.closest && e.target.closest('input[data-key]');
+  if (cb) write(cb.dataset.key, cb.checked ? {done:true, at:Date.now()} : null);
+});
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('.res a');
+  if (a){ const id = a.parentElement.dataset.res; if (!S['seen-' + id]) write('seen-' + id, {done:true, at:Date.now()}); }
+  const b = e.target.closest && e.target.closest('.yt-edit');
+  if (b) openYt(b.dataset.yt);
+});
+
+const dlg = document.getElementById('yt-dialog');
+const ytInput = document.getElementById('yt-input');
+const ytErr = document.getElementById('yt-err');
+let ytFor = null;
+function openYt(id){
+  ytFor = id; ytErr.hidden = true;
+  const L = S['link-' + id]; ytInput.value = L && L.url ? L.url : '';
+  document.getElementById('yt-h').textContent = 'Dán link ' + R[id].title.toLowerCase();
+  document.getElementById('yt-clear').hidden = !L;
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open','');
+  ytInput.focus();
+}
+function closeYt(){ if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); }
+document.getElementById('yt-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const u = ytInput.value.trim();
+  if (!validYt(u)){ ytErr.hidden = false; ytInput.focus(); return; }
+  write('link-' + ytFor, {url:u, at:Date.now()});
+  closeYt();
+});
+document.getElementById('yt-cancel').addEventListener('click', closeYt);
+document.getElementById('yt-clear').addEventListener('click', () => { write('link-' + ytFor, null); closeYt(); });
+
+/* ---------- Boot ---------- */
+render();
+loadLocal();
+updateUI();
+
+(async function connect(){
+  const local = () => { mode = 'local'; setSync('Tiến độ đang lưu trên trình duyệt này. Mở trên máy khác sẽ không thấy.'); };
+  if (!(window.claude && typeof window.claude.use === 'function')) { local(); return; }
+  const timer = setTimeout(() => { if (mode !== 'db') setSync('Chưa kết nối được nơi lưu. Tiến độ tạm lưu trên trình duyệt này.'); }, 10000);
+  try {
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    if (!db || !user){ clearTimeout(timer); local(); return; }
+    const uid = await user.id();
+    if (!uid){ clearTimeout(timer); local(); return; }
+    DB = {db, base:'data/users/' + uid};
+    db.collection(DB.base).onSnapshot(snap => {
+      clearTimeout(timer);
+      const next = {};
+      (snap.docs || []).forEach(d => { const v = d.data() || {}; const k = d.id || v.key; if (k) next[k] = v; });
+      S = next; mode = 'db';
+      setSync('Tiến độ lưu vào tài khoản Claude của bạn, mở trên máy khác vẫn thấy. Chỉ bạn xem được.');
+      updateUI();
+    }, () => { clearTimeout(timer); local(); });
+  } catch (e) { clearTimeout(timer); local(); }
+})();
+})();
+</script>
+</body>
+</html>
