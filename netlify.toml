@@ -1,0 +1,3 @@
+[build]
+  command = "mkdir -p dist && cp lo-trinh-java-backend.html dist/index.html"
+  publish = "dist"

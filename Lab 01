@@ -5,9 +5,9 @@ USE sales;
 CREATE TABLE if not exists employees(
 	employee_id INT AUTO_INCREMENT PRIMARY KEY,
     last_name VARCHAR(20) not null,
-    frist_name VARCHAR(10) not null,
-    brith_date date,
-    supervior_id INT
+    first_name VARCHAR(10) not null,
+    birth_date date,
+    supervisor_id INT
 );
 create table if not exists customers(
 	customer_id int auto_increment primary key,
@@ -31,7 +31,7 @@ create table if not exists orders(
 );
 
 
-INSERT INTO employees (last_name, frist_name, brith_date, supervior_id)
+INSERT INTO employees (last_name, first_name, birth_date, supervisor_id)
 VALUES
 ('Nguyen', 'An', '1990-05-12', NULL),
 ('Tran', 'Binh', '1988-08-20', 1),
@@ -47,36 +47,44 @@ VALUES
 INSERT INTO customers
 (customer_name, contact_name, address, city, postal_code, country)
 VALUES
-('ABC Company', 'Nguyen Van Nam', '12 Nguyen Trai', 'Ho Chi Minh City', '700000', 'Vietnam'),
-('Sunrise Trading', 'Tran Thi Lan', '25 Le Loi', 'Ha Noi', '100000', 'Vietnam'),
-('Green Farm', 'Le Van Hung', '18 Tran Phu', 'Da Nang', '550000', 'Vietnam'),
-('Ocean Foods', 'Pham Minh Tuan', '45 Vo Van Tan', 'Ho Chi Minh City', '700000', 'Vietnam'),
-('Golden Star', 'Hoang Thu Ha', '32 Hai Ba Trung', 'Ha Noi', '100000', 'Vietnam'),
-('Blue Sky Ltd', 'Vo Quang Huy', '56 Nguyen Hue', 'Da Nang', '550000', 'Vietnam'),
-('Happy Life', 'Dang Ngoc Anh', '78 Tran Hung Dao', 'Can Tho', '900000', 'Vietnam'),
-('Fresh Market', 'Bui Thanh Long', '90 Cach Mang Thang 8', 'Ho Chi Minh City', '700000', 'Vietnam'),
-('Smart Tech', 'Do Hoai Nam', '15 Dien Bien Phu', 'Ha Noi', '100000', 'Vietnam'),
-('Royal Furniture', 'Ngo Minh Quan', '22 Le Duan', 'Da Nang', '550000', 'Vietnam'),
-('Viet Star', 'Nguyen Thanh Phong', '10 Nguyen Van Cu', 'Ho Chi Minh City', '700000', 'Vietnam'),
-('An Phat Co', 'Tran Quoc Bao', '35 Phan Chu Trinh', 'Ha Noi', '100000', 'Vietnam'),
-('Mekong Export', 'Le Thi Mai', '40 Hung Vuong', 'Can Tho', '900000', 'Vietnam'),
-('Tech World', 'Pham Duc Anh', '55 Nguyen Dinh Chieu', 'Ho Chi Minh City', '700000', 'Vietnam'),
-('Happy Home', 'Hoang Van Khoa', '60 Bach Dang', 'Da Nang', '550000', 'Vietnam'),
-('New Vision', 'Vo Thi Hoa', '75 Ly Thuong Kiet', 'Ha Noi', '100000', 'Vietnam'),
-('Sunshine Group', 'Dang Minh Duc', '80 Nguyen Cong Tru', 'Ho Chi Minh City', '700000', 'Vietnam'),
-('Green Earth', 'Bui Ngoc Son', '95 Tran Quang Khai', 'Can Tho', '900000', 'Vietnam'),
-('Fast Delivery', 'Do Thanh Tung', '100 Le Thanh Ton', 'Da Nang', '550000', 'Vietnam'),
-('Alpha Trading', 'Ngo Thi Kim', '120 Nguyen Van Linh', 'Ho Chi Minh City', '700000', 'Vietnam'),
-('Beta Corporation', 'Nguyen Duc Long', '130 Tran Hung Dao', 'Ha Noi', '100000', 'Vietnam'),
-('Gamma Services', 'Tran Minh Chau', '140 Le Loi', 'Da Nang', '550000', 'Vietnam'),
-('Delta Foods', 'Le Quang Vinh', '150 Nguyen Hue', 'Can Tho', '900000', 'Vietnam'),
-('Epsilon Store', 'Pham Thi Thao', '160 Vo Thi Sau', 'Ho Chi Minh City', '700000', 'Vietnam'),
-('Zeta Company', 'Hoang Minh Tri', '170 Pham Van Dong', 'Ha Noi', '100000', 'Vietnam'),
-('Eta Logistics', 'Vo Thanh Dat', '180 Nguyen Trai', 'Da Nang', '550000', 'Vietnam'),
-('Theta Group', 'Dang Thi Yen', '190 Hai Ba Trung', 'Can Tho', '900000', 'Vietnam'),
-('Iota Trading', 'Bui Van Phuc', '200 Le Duan', 'Ho Chi Minh City', '700000', 'Vietnam'),
-('Kappa Solutions', 'Do Thi My', '210 Tran Phu', 'Ha Noi', '100000', 'Vietnam'),
-('Lambda Enterprise', 'Ngo Quoc Viet', '220 Nguyen Van Cu', 'Da Nang', '550000', 'Vietnam');
+('ABC Company', 'Nguyen Van Nam', '12 Nguyen Trai', 'Ho Chi Minh City', '700000', 'VN'),
+('Sunrise Trading', 'Tran Thi Lan', '25 Le Loi', 'Ha Noi', '100000', 'VN'),
+('Green Farm', 'Le Van Hung', '18 Tran Phu', 'Da Nang', '550000', 'VN'),
+('Ocean Foods', 'Pham Minh Tuan', '45 Vo Van Tan', 'Ho Chi Minh City', '700000', 'VN'),
+('Golden Star', 'Hoang Thu Ha', '32 Hai Ba Trung', 'Ha Noi', '100000', 'VN'),
+('Blue Sky Ltd', 'Vo Quang Huy', '56 Nguyen Hue', 'Da Nang', '550000', 'VN'),
+('Happy Life', 'Dang Ngoc Anh', '78 Tran Hung Dao', 'Can Tho', '900000', 'VN'),
+('Fresh Market', 'Bui Thanh Long', '90 Cach Mang Thang 8', 'Ho Chi Minh City', '700000', 'VN'),
+('Smart Tech', 'Do Hoai Nam', '15 Dien Bien Phu', 'Ha Noi', '100000', 'VN'),
+('Royal Furniture', 'Ngo Minh Quan', '22 Le Duan', 'Da Nang', '550000', 'VN'),
+('Viet Star', 'Nguyen Thanh Phong', '10 Nguyen Van Cu', 'Ho Chi Minh City', '700000', 'VN'),
+('An Phat Co', 'Tran Quoc Bao', '35 Phan Chu Trinh', 'Ha Noi', '100000', 'VN'),
+('Mekong Export', 'Le Thi Mai', '40 Hung Vuong', 'Can Tho', '900000', 'VN'),
+('Tech World', 'Pham Duc Anh', '55 Nguyen Dinh Chieu', 'Ho Chi Minh City', '700000', 'VN'),
+('Happy Home', 'Hoang Van Khoa', '60 Bach Dang', 'Da Nang', '550000', 'VN'),
+('New Vision', 'Vo Thi Hoa', '75 Ly Thuong Kiet', 'Ha Noi', '100000', 'VN'),
+('Sunshine Group', 'Dang Minh Duc', '80 Nguyen Cong Tru', 'Ho Chi Minh City', '700000', 'VN'),
+('Green Earth', 'Bui Ngoc Son', '95 Tran Quang Khai', 'Can Tho', '900000', 'VN'),
+('Fast Delivery', 'Do Thanh Tung', '100 Le Thanh Ton', 'Da Nang', '550000', 'VN'),
+('Alpha Trading', 'Ngo Thi Kim', '120 Nguyen Van Linh', 'Ho Chi Minh City', '700000', 'VN'),
+('Beta Corporation', 'Nguyen Duc Long', '130 Tran Hung Dao', 'Ha Noi', '100000', 'VN'),
+('Gamma Services', 'Tran Minh Chau', '140 Le Loi', 'Da Nang', '550000', 'VN'),
+('Delta Foods', 'Le Quang Vinh', '150 Nguyen Hue', 'Can Tho', '900000', 'VN'),
+('Epsilon Store', 'Pham Thi Thao', '160 Vo Thi Sau', 'Ho Chi Minh City', '700000', 'VN'),
+('Zeta Company', 'Hoang Minh Tri', '170 Pham Van Dong', 'Ha Noi', '100000', 'VN'),
+('Eta Logistics', 'Vo Thanh Dat', '180 Nguyen Trai', 'Da Nang', '550000', 'VN'),
+('Theta Group', 'Dang Thi Yen', '190 Hai Ba Trung', 'Can Tho', '900000', 'VN'),
+('Iota Trading', 'Bui Van Phuc', '200 Le Duan', 'Ho Chi Minh City', '700000', 'VN'),
+('Kappa Solutions', 'Do Thi My', '210 Tran Phu', 'Ha Noi', '100000', 'VN'),
+('Lambda Enterprise', 'Ngo Quoc Viet', '220 Nguyen Van Cu', 'Da Nang', '550000', 'VN');
+
+-- 3 khach hang theo de bai (Lab 01 - DML)
+INSERT INTO customers
+(customer_name, contact_name, address, city, postal_code, country)
+VALUES
+('Trần Bình', 'Trọng', 'Quận 8', 'HCM', '70000', 'VN'),
+('Tran Bao', 'An', 'Bình Thạnh', 'HCM', '70000', 'VN'),
+('Tasty', 'Finn', 'Streetroad 19B', 'Liverpool', 'L1 0AA', 'UK');
 
 INSERT INTO orders
 (employee_id, customer_id, order_date, total, order_status, payment_method)
@@ -123,7 +131,7 @@ from customers;
 -- Select all customers from VN
 select * 
 from customers
-where country = 'Vietnam';
+where country = 'VN';
 
 -- Lists the number of customers in each country
 select country, count(customer_id) as NumberofCustomers 
@@ -140,7 +148,7 @@ having count(customer_id) >= 2;
 -- Sử dụng order by là để sắp xếp dễ đọc dễ tra cứu kết quả tăng dần ASC or giảm dần DESC.
 SELECT customer_id, customer_name, country 
 FROM customers 
-Order By customer_name desc;
+Order By customer_name;
 
 
 
