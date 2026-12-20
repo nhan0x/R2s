@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lộ trình Java Back-end 8 tuần</title>
+<title>Lộ trình Java Back-end 7 tuần</title>
 <meta name="claude:search" content="Lộ trình tự học Java Back-end 8 tuần theo khóa R2S, chia theo từng ngày từ Database, C, OOP Java, JDBC, Spring Boot đến mini project, với buổi review mentor tối thứ Năm. Mỗi ngày có link mở bài giảng PDF, bài tập và video ghi hình trên SharePoint, ô đánh dấu đã học và thanh tiến độ. Trang có biểu đồ Gantt tổng quan, thư viện tài liệu theo module và phần đánh giá lộ trình, giống một study planner hay sprint board cá nhân.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -276,8 +276,8 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
 
 <header class="hero wrap" id="tong-quan">
   <p class="kicker">R2S Academy · Java Back-end · Video Self-learning</p>
-  <h1>Lộ trình Java Back-end 8 tuần</h1>
-  <p class="lede">Học từ thứ Sáu đến thứ Tư, xong bài trước tối thứ Năm để mentor review. Bấm vào từng bài giảng, bài tập hay video để mở trên SharePoint của lớp, rồi đánh dấu ngày đã học để theo dõi tiến độ.</p>
+  <h1>Lộ trình Java Back-end 7 tuần</h1>
+  <p class="lede">Học từ thứ Sáu đến thứ Tư (tuần 1 bắt đầu từ thứ Hai 21/12 sau khi đã xong Day 1–2), xong bài trước tối thứ Năm để mentor review. Bấm vào từng bài giảng, bài tập hay video để mở trên SharePoint của lớp, rồi đánh dấu ngày đã học để theo dõi tiến độ.</p>
   <div class="status-row">
     <span class="status" id="status">Đang tính ngày…</span>
     <button type="button" class="btn" id="go-today" hidden>Tới việc hôm nay</button>
@@ -288,10 +288,10 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     <p class="sync" id="sync">Đang kết nối nơi lưu tiến độ…</p>
   </div>
   <dl class="facts">
-    <div><dt>Thời gian</dt><dd>12/12/2026 → 4/2/2027</dd></div>
-    <div><dt>Theo lịch R2S</dt><dd>38 ngày học, 6 module</dd></div>
-    <div><dt>Review với mentor</dt><dd>8 buổi tối thứ Năm</dd></div>
-    <div><dt>Khối lượng</dt><dd>≈ 170 giờ, 22 giờ mỗi tuần</dd></div>
+    <div><dt>Thời gian</dt><dd>21/12/2026 → 4/2/2027</dd></div>
+    <div><dt>Theo lịch R2S</dt><dd>Day 3–38 (đã xong Day 1–2)</dd></div>
+    <div><dt>Review với mentor</dt><dd>7 buổi tối thứ Năm</dd></div>
+    <div><dt>Khối lượng</dt><dd>≈ 140 giờ còn lại, 22 giờ/tuần</dd></div>
   </dl>
 </header>
 
@@ -299,7 +299,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
   <div class="wrap">
     <a href="#tong-quan">Tổng quan</a>
     <a href="#nhip-hoc">Nhịp học và Gantt</a>
-    <a href="#review">8 buổi review</a>
+    <a href="#review">7 buổi review</a>
     <a href="#lich-hoc">Lịch từng ngày</a>
     <a href="#tai-lieu">Thư viện tài liệu</a>
     <a href="#danh-gia">Đánh giá lộ trình</a>
@@ -314,7 +314,7 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
     </div>
     <div class="cadence" id="cadence"></div>
     <div class="card gantt-wrap">
-      <div class="gantt" id="gantt" role="img" aria-label="Biểu đồ Gantt các module từ 12/12/2026 đến 7/2/2027, với 8 buổi review tối thứ Năm"></div>
+      <div class="gantt" id="gantt" role="img" aria-label="Biểu đồ Gantt các module từ 21/12/2026 đến 7/2/2027, với 7 buổi review tối thứ Năm"></div>
       <div class="g-legend">
         <span><i class="lg-rv"></i>Review tối thứ Năm</span>
         <span><i class="lg-off"></i>Ngày nghỉ, Tết</span>
@@ -324,13 +324,13 @@ dialog::backdrop{background:rgba(10,14,20,.45)}
 
   <section id="review">
     <div class="sec-head">
-      <h2>8 buổi review tối thứ Năm</h2>
+      <h2>7 buổi review tối thứ Năm</h2>
       <p>Bấm vào một buổi để tới ngày đó trong lịch. Đánh dấu "Đã review" ở dòng thứ Năm sau khi mentor chấm xong.</p>
     </div>
     <div class="reviews" id="reviews"></div>
     <div class="notes">
-      <p class="note-card">24/12 và 31/12 rơi vào Giáng sinh và giao thừa, mentor có thể hoãn. Buổi 7/1 không có bài bắt buộc nên gộp bài sang được.</p>
-      <p class="note-card">Mini project chỉ còn khoảng 60 giờ, mức thấp nhất R2S ghi. Thiếu giờ thì cắt bớt tính năng, đừng lấn sang Tết.</p>
+      <p class="note-card">24/12 và 31/12 rơi vào Giáng sinh và giao thừa, mentor có thể hoãn. Buổi 14/1 không có bài bắt buộc nên linh hoạt gộp bài sang được.</p>
+      <p class="note-card">Mini project còn khoảng 48 giờ (nén lại do bắt đầu từ 21/12). Thiếu giờ thì ưu tiên tính năng cốt lõi, đừng lấn sang Tết.</p>
       <p class="note-card">Gửi link bài cho mentor từ tối thứ Tư để buổi thứ Năm dành cho sửa lỗi và hỏi đáp.</p>
       <p class="note-card">Video ghi hình là các buổi lớp trước (tháng 1–2/2026), gắn theo thứ tự buổi học. Nếu thấy lệch chủ đề, đối chiếu với file bài giảng cùng ngày.</p>
     </div>
@@ -513,112 +513,97 @@ const V = {
 /* ---------- Plan ---------- */
 const PREP = t => ({m:'prep', tag:'Chuẩn bị review', t});
 const WEEKS = [
- {n:1, title:'Database, bắt đầu C', r2s:'Day 1–6', days:[
-  {d:'2026-12-12', h:6, items:[
-    {m:'extra', tag:'Cài đặt', t:'Cài 6 công cụ theo file Guide: MySQL 8, MySQL Workbench, VS Code, JDK 17, IntelliJ IDEA, Postman.', res:['guide','db-docker','db-guide']},
-    {m:'db', tag:'Day 1', t:'Create Database, Create Table, Insert. Tạo DB "Sales" và "BikeStores", thêm dữ liệu.', doc:'Database_Assignment.pdf, trang 2', out:['bikestore.sql'], res:['db-yt','db-l1','db-asm']},
-    {m:'db', tag:'Day 2', t:'Update, Delete, Select. Viết 6 câu query cho "Sales" và 14 câu cho "BikeStores".', doc:'Database_Assignment.pdf, trang 6', out:['select.sql'], res:['db-l2']}]},
-  {d:'2026-12-13', h:3, items:[
-    {m:'db', tag:'Day 3', t:'Inner Join, Outer Join. Viết 5 câu join cho "Sales" và 13 câu cho "BikeStores".', doc:'Database_Assignment.pdf, trang 9', out:['joins.sql'], res:['db-l3']}]},
-  {d:'2026-12-14', h:3, items:[
-    {m:'db', tag:'Day 4', t:'Function, Stored Procedure, Trigger. Tạo DB "sms" và viết 10 câu SQL.', doc:'Database_Assignment.pdf, trang 14', out:['final.sql'], res:['db-l4']}]},
-  {d:'2026-12-15', h:3, items:[
-    {m:'c', tag:'Day 5', t:'Biến, hằng số, kiểu dữ liệu: 6 bài.', doc:'C_Assignment.pdf, trang 2', out:['session_01.c'], res:['c-yt','c-l1','c-asm']}]},
-  {d:'2026-12-16', h:3, items:[
-    {m:'c', tag:'Day 6', t:'if, switch-case: 6 bài.', doc:'C_Assignment.pdf, trang 3', out:['session_02.c'], res:['c-l2']},
-    PREP('Đẩy 4 file SQL lên, ghi lại câu hỏi cho mentor.')]},
-  {d:'2026-12-17', h:1, review:{title:'Database (Day 1–4)', mins:'Mentor chấm 10 phút', req:true}}
- ]},
- {n:2, title:'Xong C, vào OOP', r2s:'Day 7–13', days:[
-  {d:'2026-12-18', h:3, items:[
-    {m:'c', tag:'Day 7', t:'Vòng lặp while, do-while, for: 7 bài.', doc:'C_Assignment.pdf, trang 5', out:['session_03.c'], res:['c-l3']}]},
-  {d:'2026-12-19', h:6, items:[
-    {m:'c', tag:'Day 8', t:'Mảng: khai báo, nhập, duyệt, tìm kiếm: 8 bài.', doc:'C_Assignment.pdf, trang 6', out:['session_04.c'], res:['c-l4']},
-    {m:'c', tag:'Day 9', t:'Hàm: khai báo, gọi hàm: 3 bài.', doc:'C_Assignment.pdf, trang 7', out:['session_05.c'], res:['c-l5']}]},
-  {d:'2026-12-20', h:3, items:[
-    {m:'c', tag:'Day 10', t:'Bài ôn tập toàn bộ kiến thức C.', doc:'C_Assignment.pdf, trang 8', out:['final.c'], res:['c-asm']}]},
+ {n:1, title:'Hoàn thành Database, bắt đầu C', r2s:'Day 3–5 (đã xong Day 1–2)', days:[
   {d:'2026-12-21', h:3, items:[
-    {m:'oop', tag:'Day 11', t:'Câu lệnh và toán tử cơ bản của Java, Class và Object: 2 bài.', doc:'JP_Assignment.pdf, trang 2', java:['Circle','Test','Student','StudentManagement'], res:['oop-l0','oop-l1','oop-asm',...V.o1]}]},
+    {m:'db', tag:'Day 3', t:'Inner Join, Outer Join. Viết 5 câu join cho "Sales" và 13 câu cho "BikeStores". (Đã xong Day 1–2: Create DB/Table, Insert, Update, Delete, Select).', doc:'Database_Assignment.pdf, trang 9', out:['joins.sql'], res:['db-yt','db-l3','db-asm']}]},
   {d:'2026-12-22', h:3, items:[
-    {m:'oop', tag:'Day 12', t:'Constructor, Access Modifier, Array of Object: 2 bài.', doc:'JP_Assignment.pdf, trang 4', java:['Book','Library','Trainee','TraineeForm','TrainingManagement'], res:['oop-l2',...V.o2]}]},
+    {m:'db', tag:'Day 4', t:'Function, Stored Procedure, Trigger. Tạo DB "sms" và viết 10 câu SQL.', doc:'Database_Assignment.pdf, trang 14', out:['final.sql'], res:['db-l4']}]},
   {d:'2026-12-23', h:3, items:[
+    {m:'c', tag:'Day 5', t:'Biến, hằng số, kiểu dữ liệu: 6 bài.', doc:'C_Assignment.pdf, trang 2', out:['session_01.c'], res:['c-yt','c-l1','c-asm']},
+    PREP('Đẩy đủ 4 file SQL (kể cả Day 1–2 đã làm) lên, ghi lại câu hỏi cho mentor.')]},
+  {d:'2026-12-24', h:1, review:{title:'Database (Day 1–4)', mins:'Mentor chấm 10 phút', req:true, note:'Giáng sinh: mentor có thể hoãn, khi đó mang bài sang buổi sau.'}}
+ ]},
+ {n:2, title:'Xong C, vào OOP', r2s:'Day 6–13', days:[
+  {d:'2026-12-25', h:3, items:[
+    {m:'c', tag:'Day 6', t:'if, switch-case: 6 bài.', doc:'C_Assignment.pdf, trang 3', out:['session_02.c'], res:['c-l2']}]},
+  {d:'2026-12-26', h:6, items:[
+    {m:'c', tag:'Day 7', t:'Vòng lặp while, do-while, for: 7 bài.', doc:'C_Assignment.pdf, trang 5', out:['session_03.c'], res:['c-l3']},
+    {m:'c', tag:'Day 8', t:'Mảng: khai báo, nhập, duyệt, tìm kiếm: 8 bài.', doc:'C_Assignment.pdf, trang 6', out:['session_04.c'], res:['c-l4']}]},
+  {d:'2026-12-27', h:3, items:[
+    {m:'c', tag:'Day 9', t:'Hàm: khai báo, gọi hàm: 3 bài.', doc:'C_Assignment.pdf, trang 7', out:['session_05.c'], res:['c-l5']},
+    {m:'c', tag:'Day 10', t:'Bài ôn tập toàn bộ kiến thức C.', doc:'C_Assignment.pdf, trang 8', out:['final.c'], res:['c-asm']}]},
+  {d:'2026-12-28', h:3, items:[
+    {m:'oop', tag:'Day 11', t:'Câu lệnh và toán tử cơ bản của Java, Class và Object: 2 bài.', doc:'JP_Assignment.pdf, trang 2', java:['Circle','Test','Student','StudentManagement'], res:['oop-l0','oop-l1','oop-asm',...V.o1]}]},
+  {d:'2026-12-29', h:3, items:[
+    {m:'oop', tag:'Day 12', t:'Constructor, Access Modifier, Array of Object: 2 bài.', doc:'JP_Assignment.pdf, trang 4', java:['Book','Library','Trainee','TraineeForm','TrainingManagement'], res:['oop-l2',...V.o2]}]},
+  {d:'2026-12-30', h:3, items:[
     {m:'oop', tag:'Day 13', t:'Encapsulation, Inheritance: quản lý Antique Shop.', doc:'JP_Assignment.pdf, trang 13', java:['Item','Vase','Statue','Painting','ItemList','AntiqueShop'], res:['oop-l3',...V.o3]},
     PREP('Đẩy bài C lên, ghi lại câu hỏi.')]},
-  {d:'2026-12-24', h:1, review:{title:'C (Day 5–10), kèm phần OOP đã làm', mins:'Mentor chấm 10 phút', req:true, note:'Giáng sinh: mentor có thể hoãn, khi đó mang bài sang buổi sau.'}}
+  {d:'2026-12-31', h:1, review:{title:'C (Day 5–10), kèm phần OOP đã làm', mins:'Mentor chấm 10 phút', req:true, note:'Giao thừa: nếu hoãn, mang bài sang ngày 7/1.'}}
  ]},
  {n:3, title:'Xong OOP, JDBC', r2s:'Day 14–18', days:[
-  {d:'2026-12-25', h:3, items:[
-    {m:'oop', tag:'Day 14', t:'Polymorphism, Abstraction: quản lý Product.', doc:'JP_Assignment.pdf, trang 21', java:['Product','Electronics','Clothing','Program'], res:['oop-l4',...V.o4]}]},
-  {d:'2026-12-26', h:6, items:[
-    {m:'oop', tag:'Day 15', t:'Xử lý ngoại lệ (Exception): quản lý Product nâng cao.', doc:'JP_Assignment.pdf, trang 24', java:['Product','ProductNotFoundException','ProductManagement','Program'], res:['oop-l5',...V.o5]},
-    {m:'oop', tag:'Day 16', t:'Collections Framework, Stream API: ứng dụng quản lý đào tạo.', doc:'JP_Assignment.pdf, trang 27', java:['Course','Constants','ScannerUtil','Validator','ValidationException','CourseManagement'], res:['oop-l6','oop-cheat',...V.o6]}]},
-  {d:'2026-12-27', h:3, items:[
-    {m:'extra', tag:'Bổ sung', t:'Generics, Lambda, Optional, equals và hashCode. Lộ trình R2S chưa có phần này.', res:['oop-cheat']}]},
-  {d:'2026-12-28', h:3, items:[
-    {m:'jdbc', tag:'Day 17', t:'Các bước triển khai JDBC với MySQL: ứng dụng Sales App.', doc:'JDBC_Assignment.pdf, trang 2', java:['Customer','CustomerDAO','CustomerForm','SalesManagement'], res:['jdbc-l1','jdbc-asm','jdbc-srs','jdbc-schema',...V.j1]}]},
-  {d:'2026-12-29', h:3, items:[
-    {m:'jdbc', tag:'Day 18', t:'Sales App nâng cao.', doc:'JDBC_Assignment.pdf, trang 12', java:['Employee','EmployeeDAO','EmployeeForm','SalesManagement'], res:['jdbc-l2','jdbc-task',...V.j2]}]},
-  {d:'2026-12-30', h:3, items:[
-    {m:'extra', tag:'Bổ sung', t:'Chuẩn bị cho Spring: Git flow (branch, pull request), HTTP, REST, JSON, Postman, Maven.', res:['mock-git']},
-    PREP('Đẩy bài OOP và JDBC lên, ghi lại câu hỏi.')]},
-  {d:'2026-12-31', h:1, review:{title:'OOP (Day 11–16) và JDBC (Day 17–18)', mins:'Mentor chấm 20 phút mỗi phần', req:true, note:'Giao thừa: nếu hoãn, mang bài sang ngày 7/1.'}}
- ]},
- {n:4, title:'Spring Boot cơ bản', r2s:'Day 19–21', days:[
   {d:'2027-01-01', off:'Nghỉ Tết Dương lịch'},
   {d:'2027-01-02', h:6, items:[
-    {m:'spring', tag:'Day 19', t:'Spring Core, IoC, Dependency Injection, RESTful API, JSON, HTTP methods, Maven, cấu trúc dự án Spring. Lab 1: Employee CRUD.', doc:'APIs_Assignment.pdf, trang 2', res:['api-l1','api-asm',...V.a1]}]},
+    {m:'oop', tag:'Day 14', t:'Polymorphism, Abstraction: quản lý Product.', doc:'JP_Assignment.pdf, trang 21', java:['Product','Electronics','Clothing','Program'], res:['oop-l4',...V.o4]},
+    {m:'oop', tag:'Day 15', t:'Xử lý ngoại lệ (Exception): quản lý Product nâng cao.', doc:'JP_Assignment.pdf, trang 24', java:['Product','ProductNotFoundException','ProductManagement','Program'], res:['oop-l5',...V.o5]}]},
   {d:'2027-01-03', h:3, items:[
-    {m:'spring', tag:'Day 19', t:'Lab 2: hoàn thiện Employee CRUD Module.', java:['EmployeeController','EmployeeService','EmployeeRepository','Employee','EmployeeRequestDTO','EmployeeResponseDTO','ResourceNotFoundException','ApiError','GlobalExceptionHandler'], res:['api-asm']}]},
+    {m:'oop', tag:'Day 16', t:'Collections Framework, Stream API: ứng dụng quản lý đào tạo.', doc:'JP_Assignment.pdf, trang 27', java:['Course','Constants','ScannerUtil','Validator','ValidationException','CourseManagement'], res:['oop-l6','oop-cheat',...V.o6]},
+    {m:'extra', tag:'Bổ sung', t:'Generics, Lambda, Optional, equals và hashCode. Lộ trình R2S chưa có phần này.', res:['oop-cheat']}]},
   {d:'2027-01-04', h:3, items:[
-    {m:'spring', tag:'Day 20', t:'ORM, Spring Data JPA. Lab 3: Customer CRUD, phần 1.', doc:'APIs_Assignment.pdf, trang 11', res:['api-l2',...V.a2]}]},
+    {m:'jdbc', tag:'Day 17', t:'Các bước triển khai JDBC với MySQL: ứng dụng Sales App.', doc:'JDBC_Assignment.pdf, trang 2', java:['Customer','CustomerDAO','CustomerForm','SalesManagement'], res:['jdbc-l1','jdbc-asm','jdbc-srs','jdbc-schema',...V.j1]}]},
   {d:'2027-01-05', h:3, items:[
-    {m:'spring', tag:'Day 20', t:'Lab 3: hoàn thiện Customer CRUD Module.', java:['CustomerController','CustomerService','CustomerServiceImpl','CustomerRepository','Customer','CustomerRequest','CustomerResponse','BusinessException'], res:['api-asm']}]},
+    {m:'jdbc', tag:'Day 18', t:'Sales App nâng cao.', doc:'JDBC_Assignment.pdf, trang 12', java:['Employee','EmployeeDAO','EmployeeForm','SalesManagement'], res:['jdbc-l2','jdbc-task',...V.j2]}]},
   {d:'2027-01-06', h:3, items:[
-    {m:'spring', tag:'Day 21', t:'Hibernate, Joins. Lab 4: Order CRUD, phần 1.', doc:'APIs_Assignment.pdf', res:['api-l3',...V.a3]},
-    PREP('Đẩy Lab 1–3 lên, ghi lại chỗ chưa hiểu.')]},
-  {d:'2027-01-07', h:1, review:{title:'Tiến độ Spring (Lab 1–3)', mins:'Không bắt buộc theo R2S', req:false, note:'Dùng buổi này để hỏi mentor sớm.'}}
+    {m:'extra', tag:'Bổ sung', t:'Chuẩn bị cho Spring: Git flow (branch, pull request), HTTP, REST, JSON, Postman, Maven.', res:['mock-git']},
+    PREP('Đẩy bài OOP và JDBC lên, ghi lại câu hỏi.')]},
+  {d:'2027-01-07', h:1, review:{title:'OOP (Day 11–16) và JDBC (Day 17–18)', mins:'Mentor chấm 20 phút mỗi phần', req:true}}
  ]},
- {n:5, title:'Security và Unit test', r2s:'Day 21–23', days:[
+ {n:4, title:'Spring Boot cơ bản, bắt đầu Security', r2s:'Day 19–22', days:[
   {d:'2027-01-08', h:3, items:[
-    {m:'spring', tag:'Day 21', t:'Lab 4: hoàn thiện Order CRUD Module.', java:['OrderController','OrderService','OrderServiceImpl','OrderRepository','Order','OrderRequest','OrderResponse'], res:['api-asm']}]},
+    {m:'spring', tag:'Day 19', t:'Spring Core, IoC, Dependency Injection, RESTful API, JSON, HTTP methods, Maven, cấu trúc dự án Spring. Lab 1: Employee CRUD.', doc:'APIs_Assignment.pdf, trang 2', res:['api-l1','api-asm',...V.a1]}]},
   {d:'2027-01-09', h:6, items:[
-    {m:'sec', tag:'Day 22', t:'Spring Security Fundamentals. Làm chức năng đăng ký, đăng nhập.', doc:'APIs_Assignment.pdf', res:['api-l45',...V.a4]}]},
+    {m:'spring', tag:'Day 19', t:'Lab 2: hoàn thiện Employee CRUD Module.', java:['EmployeeController','EmployeeService','EmployeeRepository','Employee','EmployeeRequestDTO','EmployeeResponseDTO','ResourceNotFoundException','ApiError','GlobalExceptionHandler'], res:['api-asm']},
+    {m:'spring', tag:'Day 20', t:'ORM, Spring Data JPA. Lab 3: Customer CRUD, phần 1.', doc:'APIs_Assignment.pdf, trang 11', res:['api-l2',...V.a2]}]},
   {d:'2027-01-10', h:3, items:[
-    {m:'sec', tag:'Day 22', t:'Tạo JWT và filter xác thực.', res:['api-jwt',...V.a5]}]},
+    {m:'spring', tag:'Day 20', t:'Lab 3: hoàn thiện Customer CRUD Module.', java:['CustomerController','CustomerService','CustomerServiceImpl','CustomerRepository','Customer','CustomerRequest','CustomerResponse','BusinessException'], res:['api-asm']}]},
   {d:'2027-01-11', h:3, items:[
-    {m:'sec', tag:'Day 22', t:'Phân quyền theo role.', java:['LoginDTO','TokenExpiredException','JwtTokenProvider','InvalidTokenException','InvalidCredentialsException','UserController','AuthFilter','SecurityConfig'], res:['api-asm']}]},
+    {m:'spring', tag:'Day 21', t:'Hibernate, Joins. Lab 4: Order CRUD, phần 1.', doc:'APIs_Assignment.pdf', res:['api-l3',...V.a3]}]},
   {d:'2027-01-12', h:3, items:[
-    {m:'sec', tag:'Day 23', t:'Unit test cho service.', doc:'APIs_Assignment.pdf', res:['api-l6',...V.a6]}]},
+    {m:'spring', tag:'Day 21', t:'Lab 4: hoàn thiện Order CRUD Module.', java:['OrderController','OrderService','OrderServiceImpl','OrderRepository','Order','OrderRequest','OrderResponse'], res:['api-asm']}]},
   {d:'2027-01-13', h:3, items:[
-    {m:'sec', tag:'Day 23', t:'Unit test cho controller.', java:['EmployeeControllerTests','CustomerController','OrderController'], res:['api-asm']},
-    PREP('Đẩy toàn bộ phần Spring lên, chạy lại test.')]},
-  {d:'2027-01-14', h:1, review:{title:'Spring hoàn chỉnh (Day 19–23)', mins:'Mentor chấm 30 phút', req:true}}
+    {m:'sec', tag:'Day 22', t:'Spring Security Fundamentals. Làm chức năng đăng ký, đăng nhập.', doc:'APIs_Assignment.pdf', res:['api-l45',...V.a4]},
+    PREP('Đẩy Lab 1–4 lên, ghi lại chỗ chưa hiểu.')]},
+  {d:'2027-01-14', h:1, review:{title:'Tiến độ Spring (Lab 1–4)', mins:'Không bắt buộc theo R2S', req:false, note:'Dùng buổi này để hỏi mentor sớm.'}}
  ]},
- {n:6, title:'Mini project, giai đoạn 1', r2s:'Day 24–28', days:[
+ {n:5, title:'Xong Security, Unit test & khởi động Mini project', r2s:'Day 22–24', days:[
   {d:'2027-01-15', h:3, items:[
-    {m:'extra', tag:'Bổ sung', t:'Validation (@Valid), Swagger/OpenAPI, phân trang.', res:['mock-apidocs']}]},
+    {m:'sec', tag:'Day 22', t:'Tạo JWT và filter xác thực.', res:['api-jwt',...V.a5]}]},
   {d:'2027-01-16', h:6, items:[
+    {m:'sec', tag:'Day 22', t:'Phân quyền theo role.', java:['LoginDTO','TokenExpiredException','JwtTokenProvider','InvalidTokenException','InvalidCredentialsException','UserController','AuthFilter','SecurityConfig'], res:['api-asm']},
+    {m:'sec', tag:'Day 23', t:'Unit test cho service.', doc:'APIs_Assignment.pdf', res:['api-l6',...V.a6]}]},
+  {d:'2027-01-17', h:3, items:[
+    {m:'sec', tag:'Day 23', t:'Unit test cho controller.', java:['EmployeeControllerTests','CustomerController','OrderController'], res:['api-asm']}]},
+  {d:'2027-01-18', h:3, items:[
+    {m:'extra', tag:'Bổ sung', t:'Validation (@Valid), Swagger/OpenAPI, phân trang.', res:['mock-apidocs']}]},
+  {d:'2027-01-19', h:3, items:[
     {m:'mp', tag:'Day 24', t:'Đọc tài liệu đặc tả API, lên plan, tạo git repo, setup project.', doc:'Tài liệu đặc tả API spec (thư mục 06. MOCKs)', res:['mock-event','mock-pft','mock-plan','mock-git']}]},
-  {d:'2027-01-17', h:3, items:[{m:'mp', tag:'Dự án', t:'Tính năng 1.'}]},
-  {d:'2027-01-18', h:3, items:[{m:'mp', tag:'Dự án', t:'Tính năng 1: viết test, thử bằng Postman.'}]},
-  {d:'2027-01-19', h:3, items:[{m:'mp', tag:'Dự án', t:'Tính năng 2.'}]},
   {d:'2027-01-20', h:3, items:[
-    {m:'mp', tag:'Dự án', t:'Tính năng 2: viết test.', outText:'link git repo chứa 1–2 tính năng đã xong'},
-    PREP('Gửi link repo cho mentor.')]},
-  {d:'2027-01-21', h:1, review:{title:'Mini project, giai đoạn 1', mins:'Mentor chấm 30 phút', req:true}}
+    {m:'mp', tag:'Dự án', t:'Tính năng 1.'},
+    PREP('Đẩy toàn bộ phần Spring lên, chạy lại test.')]},
+  {d:'2027-01-21', h:1, review:{title:'Spring hoàn chỉnh (Day 19–23)', mins:'Mentor chấm 30 phút', req:true}}
  ]},
- {n:7, title:'Mini project, giai đoạn 2', r2s:'Day 29–33', days:[
-  {d:'2027-01-22', h:3, items:[{m:'mp', tag:'Dự án', t:'Sửa theo góp ý buổi review.'}]},
-  {d:'2027-01-23', h:6, items:[{m:'mp', tag:'Dự án', t:'Tính năng 3.'}]},
-  {d:'2027-01-24', h:3, items:[{m:'mp', tag:'Dự án', t:'Tính năng 3: viết test.'}]},
-  {d:'2027-01-25', h:3, items:[{m:'mp', tag:'Dự án', t:'Tính năng 4.'}]},
-  {d:'2027-01-26', h:3, items:[{m:'mp', tag:'Dự án', t:'Tính năng 4: viết test.'}]},
+ {n:6, title:'Mini project, giai đoạn 1–2', r2s:'Day 25–33', days:[
+  {d:'2027-01-22', h:3, items:[{m:'mp', tag:'Dự án', t:'Tính năng 1: viết test, thử bằng Postman.'}]},
+  {d:'2027-01-23', h:6, items:[{m:'mp', tag:'Dự án', t:'Tính năng 2 và viết test.'}]},
+  {d:'2027-01-24', h:3, items:[{m:'mp', tag:'Dự án', t:'Tính năng 3.'}]},
+  {d:'2027-01-25', h:3, items:[{m:'mp', tag:'Dự án', t:'Tính năng 3: viết test.'}]},
+  {d:'2027-01-26', h:3, items:[{m:'mp', tag:'Dự án', t:'Tính năng 4.'}]},
   {d:'2027-01-27', h:3, items:[
-    {m:'mp', tag:'Dự án', t:'Thử toàn bộ API bằng Postman.', outText:'đẩy code lên nhánh tương ứng'},
-    PREP('Gửi link cho mentor.')]},
-  {d:'2027-01-28', h:1, review:{title:'Mini project, giai đoạn 2', mins:'Mentor chấm 30 phút', req:true}}
+    {m:'mp', tag:'Dự án', t:'Tính năng 4: viết test, thử toàn bộ API bằng Postman.', outText:'link git repo chứa các tính năng đã xong'},
+    PREP('Gửi link repo cho mentor.')]},
+  {d:'2027-01-28', h:1, review:{title:'Mini project, giai đoạn 1–2', mins:'Mentor chấm 30 phút', req:true}}
  ]},
- {n:8, title:'Mini project, giai đoạn 3', r2s:'Day 34–38', days:[
+ {n:7, title:'Mini project, giai đoạn cuối', r2s:'Day 34–38', days:[
   {d:'2027-01-29', h:3, items:[{m:'mp', tag:'Dự án', t:'Sửa theo góp ý buổi review.'}]},
   {d:'2027-01-30', h:6, items:[{m:'mp', tag:'Dự án', t:'Các tính năng cuối.'}]},
   {d:'2027-01-31', h:3, items:[{m:'mp', tag:'Dự án', t:'Tính năng cuối: viết test.'}]},
@@ -647,8 +632,8 @@ const HOURS = [['Database',8,12,'db'],['Lập trình C',12,18,'c'],['OOP Java Co
 const DOW = ['CN','T2','T3','T4','T5','T6','T7'];
 const DOW_FULL = ['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
 const P = s => { const a = s.split('-').map(Number); return new Date(a[0], a[1]-1, a[2]); };
-const START = P('2026-12-12');
-const AXIS = 58; // 12/12/2026 .. 7/2/2027
+const START = P('2026-12-21');
+const AXIS = 49; // 21/12/2026 .. 7/2/2027
 const di = s => Math.round((P(s) - START) / 864e5);
 const dm = s => { const x = P(s); return x.getDate() + '/' + (x.getMonth()+1); };
 const keyOf = s => 'day-' + s.replace(/-/g,'');
@@ -730,14 +715,14 @@ function render(){
   // Gantt
   const pct = i => (i / AXIS * 100).toFixed(3) + '%';
   const rows = [
-    ['db','Database',[['2026-12-12','2026-12-14']]],
-    ['c','Lập trình C',[['2026-12-15','2026-12-20']]],
-    ['oop','OOP Java Core',[['2026-12-21','2026-12-26']]],
-    ['jdbc','JDBC',[['2026-12-28','2026-12-29']]],
-    ['spring','Spring Boot, JPA',[['2027-01-02','2027-01-08']]],
-    ['sec','Security, Unit test',[['2027-01-09','2027-01-13']]],
-    ['mp','Mini project',[['2027-01-16','2027-02-03']]],
-    ['extra','Bổ sung ngoài R2S',[['2026-12-27','2026-12-27'],['2026-12-30','2026-12-30'],['2027-01-15','2027-01-15']]]
+    ['db','Database',[['2026-12-21','2026-12-22']]],
+    ['c','Lập trình C',[['2026-12-23','2026-12-27']]],
+    ['oop','OOP Java Core',[['2026-12-28','2027-01-03']]],
+    ['jdbc','JDBC',[['2027-01-04','2027-01-05']]],
+    ['spring','Spring Boot, JPA',[['2027-01-08','2027-01-12']]],
+    ['sec','Security, Unit test',[['2027-01-13','2027-01-17']]],
+    ['mp','Mini project',[['2027-01-19','2027-02-03']]],
+    ['extra','Bổ sung ngoài R2S',[['2027-01-03','2027-01-03'],['2027-01-06','2027-01-06'],['2027-01-18','2027-01-18']]]
   ];
   let g = '<div class="g-row g-head"><span></span><div class="g-track">'
     + WEEKS.map(w => { const a = di(w.days[0].d), b = di(w.days[w.days.length-1].d); return '<a class="g-seg" href="#tuan-' + w.n + '" style="left:' + pct(a) + ';width:' + pct(b-a+1) + '">Tuần ' + w.n + '</a>'; }).join('')
@@ -781,7 +766,7 @@ function render(){
   const status = document.getElementById('status');
   const lastReview = REVIEWS[REVIEWS.length-1].d;
   if (ti < 0){
-    status.textContent = 'Bắt đầu thứ Bảy 12/12 · còn ' + (-ti) + ' ngày';
+    status.textContent = 'Bắt đầu thứ Hai 21/12 · còn ' + (-ti) + ' ngày';
   } else if (TODAY <= lastReview){
     const wk = WEEKS.find(w => w.days[w.days.length-1].d >= TODAY);
     const nx = REVIEWS.find(r => r.d >= TODAY);
@@ -794,7 +779,7 @@ function render(){
   const todayRow = document.getElementById('d-' + TODAY);
   const goBtn = document.getElementById('go-today');
   if (todayRow){ goBtn.hidden = false; goBtn.addEventListener('click', () => todayRow.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'})); }
-  else if (ti < 0){ goBtn.hidden = false; goBtn.textContent = 'Xem ngày đầu tiên'; goBtn.addEventListener('click', () => document.getElementById('d-2026-12-12').scrollIntoView({block:'start'})); }
+  else if (ti < 0){ goBtn.hidden = false; goBtn.textContent = 'Xem ngày đầu tiên'; goBtn.addEventListener('click', () => document.getElementById('d-2026-12-21').scrollIntoView({block:'start'})); }
 }
 
 /* ---------- Progress state ---------- */

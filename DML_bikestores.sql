@@ -1,0 +1,46 @@
+USE bikeStores;
+
+-- DML - Lab 02: BikeStores Database
+-- Questions:
+
+-- 1) Retrieve the first name, last name, and email of all customers
+
+
+-- 2) Returns the customers located in California (state is CA)
+
+
+-- 3) Sorts the customers by their first names in ascending order
+
+
+-- 4) Returns all the cities of customers located in California and the number of customers in each city
+
+
+-- 5) Return the city in California which has more than ten customers
+
+
+-- 6) Retrieve the product name and model year from the "products" table where the list price is from 1000 to 2000
+
+
+-- 7) Retrieve the first name and email from the "staffs" table where the active status is 1
+
+
+-- 8) Retrieve the product name and brand ID from the "products" table where the model year is 2016 and the list price is greater than 1000
+
+
+-- 9) Retrieve the order ID and customer ID from the "orders" table where the shipped date is not null
+
+
+-- 10) Retrieve the product ID, list price and quantity from the "order_items" table where the discount is greater than 0 and quantity equal 2
+
+
+-- 11) Find Stores with more than 5 Products in Stock and ordered by the number of products
+
+
+-- 12) This query retrieves customers whose email address ends with "@yahoo.com" and orders the result by customer name
+
+
+-- 13) This query calculates the average list price of products for each category and includes only categories with an average price greater than 500, ordered by the average price in descending order.
+
+
+-- 14) This query counts the total number of products for each brand and includes only brands that have more than 2 products, ordering the result by the total number of products in descending order.
+
