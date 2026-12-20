@@ -1,36 +1,63 @@
 USE bikeStores;
-
+select * from customers;
 -- DML - Lab 02: BikeStores Database
 -- Questions:
 
 -- 1) Retrieve the first name, last name, and email of all customers
-
+select first_name, last_name, email
+from customers;
 
 -- 2) Returns the customers located in California (state is CA)
-
+select * from customers
+where state = 'CA';
 
 -- 3) Sorts the customers by their first names in ascending order
-
+select * 
+from customers 
+order by first_name asc;
 
 -- 4) Returns all the cities of customers located in California and the number of customers in each city
-
+select city, count(customer_id) as NumberOfCustomers
+from customers 
+where state = 'CA'
+group by city;
 
 -- 5) Return the city in California which has more than ten customers
+select city, count(customer_id) as NumberOfCustomers
+from customers 
+where state = 'CA'
+group by city
+having count(customer_id);
 
-
+select * from products;
 -- 6) Retrieve the product name and model year from the "products" table where the list price is from 1000 to 2000
+select product_name,model_year
+from products
+where list_price between 1000 and 2000;
 
-
+select * from staffs;
 -- 7) Retrieve the first name and email from the "staffs" table where the active status is 1
+select first_name, email
+from staffs
+where active = '1';
 
-
+select * from products;
 -- 8) Retrieve the product name and brand ID from the "products" table where the model year is 2016 and the list price is greater than 1000
+select product_name, brand_id, list_price 
+from products 
+where model_year = 2016 and list_price >=1000;
 
-
+select * from orders;
 -- 9) Retrieve the order ID and customer ID from the "orders" table where the shipped date is not null
+select order_id, customer_id
+from orders
+where shipped_date is not null;
 
-
+select * from order_items;
 -- 10) Retrieve the product ID, list price and quantity from the "order_items" table where the discount is greater than 0 and quantity equal 2
+select product_id, list_price, quantity
+from order_items
+where discount >= 0 and quantity = 2;
 
 
 -- 11) Find Stores with more than 5 Products in Stock and ordered by the number of products
