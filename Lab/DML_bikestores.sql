@@ -59,15 +59,34 @@ select product_id, list_price, quantity
 from order_items
 where discount >= 0 and quantity = 2;
 
+select * from stocks;
+-- 11) Find Stores with more than 5 Products in Stock and ordered by the number of products 
+select store_id, count(product_id) as NumberOfProducts
+from stocks
+where quantity > 0
+group by store_id
+having count(product_id)>5
+order by NumberOfProducts asc;
 
--- 11) Find Stores with more than 5 Products in Stock and ordered by the number of products
-
-
+select * from customers;
 -- 12) This query retrieves customers whose email address ends with "@yahoo.com" and orders the result by customer name
+select * 
+from customers 
+where email like '%@yahoo.com'
+order by first_name and last_name;
 
-
+select * from products;
 -- 13) This query calculates the average list price of products for each category and includes only categories with an average price greater than 500, ordered by the average price in descending order.
+select category_id, avg(list_price) as AveragePrice
+from products
+group by category_id
+having avg(list_price) > 500
+order by AveragePrice desc;
 
-
+select * from products;
 -- 14) This query counts the total number of products for each brand and includes only brands that have more than 2 products, ordering the result by the total number of products in descending order.
-
+select brand_id, count(product_id) as totalProducts
+from products
+group by brand_id
+having count(product_id) > 2
+order by totalProducts desc;
