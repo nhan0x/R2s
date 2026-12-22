@@ -90,3 +90,5 @@ from products
 group by brand_id
 having count(product_id) > 2
 order by totalProducts desc;
+
+
